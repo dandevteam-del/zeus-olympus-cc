@@ -27,7 +27,11 @@
   3. Olympus hierarchy cards display real Zeus/Poseidon/Hades metrics
   4. Voice system card shows real call stats and the Make Call button initiates a call
   5. Quick action buttons (Refresh Code Graph, etc.) execute their actions and confirm completion
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Fix API routes: jobs queue shape, audit activity feed, voice call history, code-graph POST
+- [ ] 01-02-PLAN.md — Wire dashboard page: replace SSE with polling, add activity feed UI, fix queue/jobs/voice stats
 
 ### Phase 2: CRM
 **Goal**: Users can manage leads, pipeline, and campaigns entirely through the dashboard with real Zeus data
@@ -119,7 +123,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Dashboard | TBD | Not started | - |
+| 1. Dashboard | 0/2 | In progress | - |
 | 2. CRM | TBD | Not started | - |
 | 3. Workflows | TBD | Not started | - |
 | 4. Platform | TBD | Not started | - |
