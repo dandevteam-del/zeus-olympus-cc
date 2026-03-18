@@ -1,34 +1,50 @@
-import { NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
-import { env } from '@/lib/env'
-import { jsonSafe } from '@/lib/jsonSafe'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
+const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
-  if (!env.AUTH_DISABLED) {
-    const session = await getServerSession(authOptions)
-    if (!session?.user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await context.params
+    const res = await fetch(`${ZEUS}/api/skills/${id}`, {
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: true, skill: null, error: e.message }, { status: 200 })
   }
+}
 
-  const { id } = await ctx.params
-  const skill = await prisma.skill.findUnique({
-    where: { id },
-    include: {
-      currentVersion: {
-        include: {
-          ingestJobs: { take: 1, orderBy: { createdAt: 'desc' } },
-          files: { take: 500, orderBy: { path: 'asc' } },
-          createdByUser: true,
-          installs: { take: 5, orderBy: { installedAt: 'desc' } }
-        }
-      },
-      installs: { take: 10, orderBy: { installedAt: 'desc' } }
-    }
-  })
+export async function PUT(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await context.params
+    const body = await req.json()
+    const res = await fetch(`${ZEUS}/api/skills/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 200 })
+  }
+}
 
-  if (!skill) return NextResponse.json({ error: 'not found' }, { status: 404 })
-  return NextResponse.json(jsonSafe({ skill }))
+export async function DELETE(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await context.params
+    const res = await fetch(`${ZEUS}/api/skills/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 200 })
+  }
 }

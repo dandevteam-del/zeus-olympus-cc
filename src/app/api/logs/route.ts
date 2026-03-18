@@ -1,54 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
 
-const prisma = new PrismaClient()
+export const runtime = 'nodejs'
+const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url)
-    const level = searchParams.get('level') || undefined
-    const q = searchParams.get('q') || undefined
-    const limit = Math.min(Number(searchParams.get('limit') || '100'), 500)
-    const offset = Number(searchParams.get('offset') || '0')
-
-    const where: any = {}
-    if (level) where.level = level
-    if (q) where.message = { contains: q, mode: 'insensitive' }
-
-    const [logs, total] = await Promise.all([
-      prisma.appLog.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        take: limit,
-        skip: offset,
-      }),
-      prisma.appLog.count({ where }),
-    ])
-
-    return NextResponse.json({ logs, total, limit, offset })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
+    const qs = req.nextUrl.searchParams.toString()
+    const url = `${ZEUS}/api/logs${qs ? `?${qs}` : ''}`
+    const res = await fetch(url, {
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: true, logs: [], total: 0, error: e.message }, { status: 200 })
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const { level, message, meta } = await req.json()
-
-    if (!message) {
-      return NextResponse.json({ error: 'message required' }, { status: 400 })
-    }
-
-    const log = await prisma.appLog.create({
-      data: {
-        level: level || 'INFO',
-        message,
-        metaJson: meta || {},
-      },
+    const body = await req.json()
+    const res = await fetch(`${ZEUS}/api/logs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
     })
-
-    return NextResponse.json({ log })
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 200 })
   }
 }

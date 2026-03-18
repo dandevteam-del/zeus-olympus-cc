@@ -1,60 +1,19 @@
-import { NextResponse } from 'next/server'
-import path from 'node:path'
-import { prisma } from '@/lib/prisma'
-import { env } from '@/lib/env'
-import { validateExtractedSkill, installSkillToWorkspace } from '@/lib/skillInstall'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
+const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
 
-// Installs the current ingested version into the Zeus workspace skills directory.
-// Auth is currently bypassed via AUTH_DISABLED. When auth is re-enabled, gate this.
-export async function POST(_req: Request, ctx: { params: Promise<{ id: string }> }) {
-  const { id: skillId } = await ctx.params
-
-  const skill = await prisma.skill.findUnique({
-    where: { id: skillId },
-    include: {
-      currentVersion: {
-        include: { ingestJobs: { take: 1, orderBy: { createdAt: 'desc' } } }
-      }
-    }
-  })
-
-  if (!skill) return NextResponse.json({ error: 'not found' }, { status: 404 })
-  if (!skill.currentVersion) return NextResponse.json({ error: 'no current version' }, { status: 400 })
-
-  const job = skill.currentVersion.ingestJobs?.[0]
-  if (!job || job.status !== 'SUCCEEDED') {
-    return NextResponse.json({ error: 'current version not ingested yet' }, { status: 400 })
+export async function POST(req: NextRequest, context: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await context.params
+    const res = await fetch(`${ZEUS}/api/skills/${id}/install`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 200 })
   }
-
-  const extractedPath = (skill.currentVersion.metadataJson as any)?.extractedPath as string | undefined
-  if (!extractedPath) return NextResponse.json({ error: 'missing extractedPath (ingest metadata)' }, { status: 400 })
-
-  const validation = await validateExtractedSkill({ extractedPath })
-  if (!validation.ok) {
-    return NextResponse.json({ error: `invalid skill package: missing ${validation.missing.join(', ')}` }, { status: 400 })
-  }
-
-  const skillsRoot = path.resolve(process.cwd(), env.SKILLS_WORKSPACE_ROOT)
-  const { install, installPath, archivePath, skillKey } = await installSkillToWorkspace({
-    skillId: skill.id,
-    skillName: skill.name,
-    skillVersionId: skill.currentVersion.id,
-    versionNumber: skill.currentVersion.versionNumber,
-    extractedPath,
-    skillsRoot
-  })
-
-  return NextResponse.json({
-    ok: true,
-    install,
-    installedTo: installPath,
-    archivedTo: archivePath,
-    skillKey,
-    nextSteps: {
-      verifySkill: 'zeus skills list',
-      restartGateway: 'zeus gateway restart'
-    }
-  })
 }

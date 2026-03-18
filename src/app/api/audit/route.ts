@@ -1,23 +1,17 @@
 import { NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
-import { env } from '@/lib/env'
-import { jsonSafe } from '@/lib/jsonSafe'
 
 export const runtime = 'nodejs'
+const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
 
 export async function GET() {
-  if (!env.AUTH_DISABLED) {
-    const session = await getServerSession(authOptions)
-    if (!session?.user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
+  try {
+    const res = await fetch(`${ZEUS}/api/audit`, {
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data)
+  } catch (e: any) {
+    return NextResponse.json({ success: true, logs: [], error: e.message }, { status: 200 })
   }
-
-  const logs = await prisma.auditLog.findMany({
-    orderBy: { createdAt: 'desc' },
-    take: 200,
-    include: { actor: true, skill: true, skillVersion: true }
-  })
-
-  return NextResponse.json(jsonSafe({ logs }))
 }
