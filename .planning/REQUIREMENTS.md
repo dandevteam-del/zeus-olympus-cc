@@ -8,11 +8,11 @@
 ### Dashboard
 - [ ] **DASH-01**: Dashboard shows live Zeus engine status (provider, model, uptime, memory)
 - [ ] **DASH-02**: Dashboard shows Olympus hierarchy cards with real Zeus/Poseidon/Hades data
-- [ ] **DASH-03**: Dashboard shows recent activity feed from Zeus audit trail
-- [ ] **DASH-04**: Quick action buttons work (Refresh Code Graph, Call Center link, etc.)
-- [ ] **DASH-05**: Voice system card shows real call stats and working "Make Call" button
+- [x] **DASH-03**: Dashboard shows recent activity feed from Zeus audit trail
+- [x] **DASH-04**: Quick action buttons work (Refresh Code Graph, Call Center link, etc.)
+- [x] **DASH-05**: Voice system card shows real call stats and working "Make Call" button
 - [ ] **DASH-06**: CRM overview tab shows real lead/pipeline/campaign data
-- [ ] **DASH-07**: Queue card shows real job queue stats via SSE or polling
+- [x] **DASH-07**: Queue card shows real job queue stats via SSE or polling
 
 ### CRM
 - [ ] **CRM-01**: Leads page lists real leads from Zeus CRM with search and filter
@@ -154,11 +154,11 @@
 |-------------|-------|--------|
 | DASH-01 | Phase 1 | Pending |
 | DASH-02 | Phase 1 | Pending |
-| DASH-03 | Phase 1 | Pending |
-| DASH-04 | Phase 1 | Pending |
-| DASH-05 | Phase 1 | Pending |
+| DASH-03 | Phase 1 | Complete |
+| DASH-04 | Phase 1 | Complete |
+| DASH-05 | Phase 1 | Complete |
 | DASH-06 | Phase 1 | Pending |
-| DASH-07 | Phase 1 | Pending |
+| DASH-07 | Phase 1 | Complete |
 | CRM-01 | Phase 2 | Pending |
 | CRM-02 | Phase 2 | Pending |
 | CRM-03 | Phase 2 | Pending |
