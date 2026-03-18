@@ -152,23 +152,101 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DASH-01 to DASH-07 | Phase 1 | Pending |
-| CRM-01 to CRM-08 | Phase 2 | Pending |
-| WF-01 to WF-08 | Phase 3 | Pending |
-| PLAT-01 to PLAT-08 | Phase 4 | Pending |
-| CALL-01 to CALL-06 | Phase 5 | Pending |
-| SKL-01 to SKL-05 | Phase 5 | Pending |
-| PB-01 to PB-06 | Phase 5 | Pending |
-| JAR-01 to JAR-06 | Phase 6 | Pending |
-| ZEUS-01 to ZEUS-06 | Phase 6 | Pending |
-| HLT-01 to HLT-04 | Phase 6 | Pending |
-| JOB-01 to JOB-04 | Phase 7 | Pending |
-| LOG-01 to LOG-04 | Phase 7 | Pending |
-| CRON-01 to CRON-04 | Phase 7 | Pending |
-| DBG-01 to DBG-04 | Phase 7 | Pending |
-| IND-01 to IND-04 | Phase 8 | Pending |
-| BILL-01, OUT-01, VID-01 | Phase 8 | Pending |
-| CONN-01 to ADMIN-01 | Phase 8 | Pending |
+| DASH-01 | Phase 1 | Pending |
+| DASH-02 | Phase 1 | Pending |
+| DASH-03 | Phase 1 | Pending |
+| DASH-04 | Phase 1 | Pending |
+| DASH-05 | Phase 1 | Pending |
+| DASH-06 | Phase 1 | Pending |
+| DASH-07 | Phase 1 | Pending |
+| CRM-01 | Phase 2 | Pending |
+| CRM-02 | Phase 2 | Pending |
+| CRM-03 | Phase 2 | Pending |
+| CRM-04 | Phase 2 | Pending |
+| CRM-05 | Phase 2 | Pending |
+| CRM-06 | Phase 2 | Pending |
+| CRM-07 | Phase 2 | Pending |
+| CRM-08 | Phase 2 | Pending |
+| WF-01 | Phase 3 | Pending |
+| WF-02 | Phase 3 | Pending |
+| WF-03 | Phase 3 | Pending |
+| WF-04 | Phase 3 | Pending |
+| WF-05 | Phase 3 | Pending |
+| WF-06 | Phase 3 | Pending |
+| WF-07 | Phase 3 | Pending |
+| WF-08 | Phase 3 | Pending |
+| PLAT-01 | Phase 4 | Pending |
+| PLAT-02 | Phase 4 | Pending |
+| PLAT-03 | Phase 4 | Pending |
+| PLAT-04 | Phase 4 | Pending |
+| PLAT-05 | Phase 4 | Pending |
+| PLAT-06 | Phase 4 | Pending |
+| PLAT-07 | Phase 4 | Pending |
+| PLAT-08 | Phase 4 | Pending |
+| CALL-01 | Phase 5 | Pending |
+| CALL-02 | Phase 5 | Pending |
+| CALL-03 | Phase 5 | Pending |
+| CALL-04 | Phase 5 | Pending |
+| CALL-05 | Phase 5 | Pending |
+| CALL-06 | Phase 5 | Pending |
+| SKL-01 | Phase 5 | Pending |
+| SKL-02 | Phase 5 | Pending |
+| SKL-03 | Phase 5 | Pending |
+| SKL-04 | Phase 5 | Pending |
+| SKL-05 | Phase 5 | Pending |
+| PB-01 | Phase 5 | Pending |
+| PB-02 | Phase 5 | Pending |
+| PB-03 | Phase 5 | Pending |
+| PB-04 | Phase 5 | Pending |
+| PB-05 | Phase 5 | Pending |
+| PB-06 | Phase 5 | Pending |
+| JAR-01 | Phase 6 | Pending |
+| JAR-02 | Phase 6 | Pending |
+| JAR-03 | Phase 6 | Pending |
+| JAR-04 | Phase 6 | Pending |
+| JAR-05 | Phase 6 | Pending |
+| JAR-06 | Phase 6 | Pending |
+| ZEUS-01 | Phase 6 | Pending |
+| ZEUS-02 | Phase 6 | Pending |
+| ZEUS-03 | Phase 6 | Pending |
+| ZEUS-04 | Phase 6 | Pending |
+| ZEUS-05 | Phase 6 | Pending |
+| ZEUS-06 | Phase 6 | Pending |
+| HLT-01 | Phase 6 | Pending |
+| HLT-02 | Phase 6 | Pending |
+| HLT-03 | Phase 6 | Pending |
+| HLT-04 | Phase 6 | Pending |
+| JOB-01 | Phase 7 | Pending |
+| JOB-02 | Phase 7 | Pending |
+| JOB-03 | Phase 7 | Pending |
+| JOB-04 | Phase 7 | Pending |
+| LOG-01 | Phase 7 | Pending |
+| LOG-02 | Phase 7 | Pending |
+| LOG-03 | Phase 7 | Pending |
+| LOG-04 | Phase 7 | Pending |
+| CRON-01 | Phase 7 | Pending |
+| CRON-02 | Phase 7 | Pending |
+| CRON-03 | Phase 7 | Pending |
+| CRON-04 | Phase 7 | Pending |
+| DBG-01 | Phase 7 | Pending |
+| DBG-02 | Phase 7 | Pending |
+| DBG-03 | Phase 7 | Pending |
+| DBG-04 | Phase 7 | Pending |
+| IND-01 | Phase 8 | Pending |
+| IND-02 | Phase 8 | Pending |
+| IND-03 | Phase 8 | Pending |
+| IND-04 | Phase 8 | Pending |
+| BILL-01 | Phase 8 | Pending |
+| OUT-01 | Phase 8 | Pending |
+| VID-01 | Phase 8 | Pending |
+| CONN-01 | Phase 8 | Pending |
+| TMPL-01 | Phase 8 | Pending |
+| EXOD-01 | Phase 8 | Pending |
+| SCAN-01 | Phase 8 | Pending |
+| CGRAPH-01 | Phase 8 | Pending |
+| ADMIN-01 | Phase 8 | Pending |
+| STREE-01 | Phase 8 | Pending |
+| CDASH-01 | Phase 8 | Pending |
 
 **Coverage:**
 - v1 requirements: 86 total
@@ -177,3 +255,4 @@
 
 ---
 *Requirements defined: 2026-03-18*
+*Traceability updated: 2026-03-18 (roadmap created)*
