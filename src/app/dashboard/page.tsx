@@ -7,8 +7,6 @@ import { Leads } from '@/components/dashboard/Leads'
 import { Pipeline } from '@/components/dashboard/Pipeline'
 import { Campaigns } from '@/components/dashboard/Campaigns'
 
-type StatusPayload = any
-
 interface OlympusStatus {
   zeus: { role: string; status: string; uptime: number; memoryUsage: number; memoryTotal: number; handlers: number; config: { provider: string; model: string } }
   poseidon: { connected: boolean; lastHeartbeat: string | null; clientCount: number; portalUrl: string | null }
@@ -23,6 +21,15 @@ interface VoiceData {
 
 interface HealthData { ok: boolean; latencyMs: number; db: { ok: boolean }; redis: { ok: boolean } }
 
+interface JobQueue {
+  waiting: number; active: number; completed: number; failed: number
+  jobs: Array<{ id: string; skill?: string; version?: string; status: string; createdAt?: string }>
+}
+
+interface ActivityEvent {
+  id: string; text_preview: string; channel: string; timestamp: string; type: string
+}
+
 const TABS = [
   { key: 'command', label: 'Command Center' },
   { key: 'crm', label: 'CRM Overview' },
@@ -33,31 +40,38 @@ const TABS = [
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('command')
-  const [status, setStatus] = useState<StatusPayload | null>(null)
-  const [error, setError] = useState<string | null>(null)
   const [olympus, setOlympus] = useState<OlympusStatus | null>(null)
   const [voice, setVoice] = useState<VoiceData | null>(null)
   const [health, setHealth] = useState<HealthData | null>(null)
+  const [jobQueue, setJobQueue] = useState<JobQueue>({ waiting: 0, active: 0, completed: 0, failed: 0, jobs: [] })
+  const [activityFeed, setActivityFeed] = useState<ActivityEvent[]>([])
   const [callNumber, setCallNumber] = useState('')
   const [callStatus, setCallStatus] = useState<string | null>(null)
   const [refreshing, setRefreshing] = useState(false)
 
-  useEffect(() => {
-    const es = new EventSource('/api/events')
-    es.addEventListener('status', (evt: any) => { try { setStatus(JSON.parse(evt.data)) } catch {} })
-    es.addEventListener('error', (evt: any) => { try { setError(JSON.parse(evt.data).message) } catch { setError('event stream error') } })
-    return () => es.close()
-  }, [])
-
   const fetchPanelData = useCallback(async () => {
-    const [o, v, h] = await Promise.allSettled([
+    const [o, v, h, j, a] = await Promise.allSettled([
       fetch('/api/olympus/status').then(r => r.json()),
       fetch('/api/voice/history').then(r => r.json()),
       fetch('/api/health').then(r => r.json()),
+      fetch('/api/jobs').then(r => r.json()),
+      fetch('/api/audit').then(r => r.json()),
     ])
     if (o.status === 'fulfilled') setOlympus(o.value)
     if (v.status === 'fulfilled') setVoice(v.value)
     if (h.status === 'fulfilled') setHealth(h.value)
+    if (j.status === 'fulfilled' && j.value) {
+      setJobQueue({
+        waiting: j.value.waiting ?? 0,
+        active: j.value.active ?? 0,
+        completed: j.value.completed ?? 0,
+        failed: j.value.failed ?? 0,
+        jobs: j.value.jobs ?? [],
+      })
+    }
+    if (a.status === 'fulfilled' && a.value?.events) {
+      setActivityFeed(a.value.events)
+    }
   }, [])
 
   useEffect(() => { fetchPanelData(); const i = setInterval(fetchPanelData, 30000); return () => clearInterval(i) }, [fetchPanelData])
@@ -74,8 +88,12 @@ export default function DashboardPage() {
 
   const handleRefreshCodeGraph = async () => {
     setRefreshing(true)
-    try { await fetch('/api/code-graph', { method: 'POST' }).catch(() => {}) } catch {}
-    setTimeout(() => setRefreshing(false), 2000)
+    try {
+      await fetch('/api/code-graph', { method: 'POST' }).catch(() => null)
+      setTimeout(() => setRefreshing(false), 2000)
+    } catch {
+      setRefreshing(false)
+    }
   }
 
   const fmtUptime = (s: number) => { const h = Math.floor(s / 3600); const m = Math.floor((s % 3600) / 60); return h > 0 ? `${h}h ${m}m` : `${m}m` }
@@ -95,8 +113,6 @@ export default function DashboardPage() {
           <A href="/skills/new">Upload Skill</A>
         </div>
       </div>
-
-      {error && <div className="rounded-lg border border-red-500/30 bg-red-900/20 p-3 text-sm text-red-400">{error}</div>}
 
       {/* Tab bar */}
       <div className="flex gap-1 border-b border-[#1e1e1e]">
@@ -170,10 +186,10 @@ export default function DashboardPage() {
               <div className="ob-glass rounded-xl p-5 space-y-4">
                 <div className="grid grid-cols-4 gap-3">
                   {[
-                    { val: voice?.stats.totalCalls ?? '--', label: 'Calls' },
-                    { val: `${voice?.stats.totalDurationMinutes ?? '--'}m`, label: 'Duration' },
-                    { val: `$${voice?.stats.totalCost ?? '--'}`, label: 'Cost' },
-                    { val: `${voice?.stats.avgDurationSeconds ?? '--'}s`, label: 'Avg' },
+                    { val: voice?.stats.totalCalls !== undefined ? voice.stats.totalCalls : '--', label: 'Calls' },
+                    { val: voice?.stats.totalDurationMinutes !== undefined ? `${voice.stats.totalDurationMinutes}m` : '--m', label: 'Duration' },
+                    { val: voice?.stats.totalCost !== undefined ? `$${voice.stats.totalCost}` : '$--', label: 'Cost' },
+                    { val: voice?.stats.avgDurationSeconds !== undefined ? `${voice.stats.avgDurationSeconds}s` : '--s', label: 'Avg' },
                   ].map(s => (
                     <div key={s.label} className="text-center">
                       <div className="text-lg font-bold text-[#e5e5e5]">{s.val}</div>
@@ -294,10 +310,13 @@ export default function DashboardPage() {
               <div className="text-sm font-semibold text-[#e5e5e5]">Queue</div>
               <div className="mt-2 text-sm space-y-1">
                 {['waiting', 'active', 'failed', 'completed'].map(k => (
-                  <div key={k} className="flex justify-between"><span className="text-[#888]">{k}</span><span className="font-mono text-[#e5e5e5]">{status?.queue?.[k] ?? '--'}</span></div>
+                  <div key={k} className="flex justify-between">
+                    <span className="text-[#888]">{k}</span>
+                    <span className="font-mono text-[#e5e5e5]">{jobQueue[k as keyof typeof jobQueue] as number}</span>
+                  </div>
                 ))}
               </div>
-              <div className="mt-2 text-[10px] text-[#555]">Updates via SSE.</div>
+              <div className="mt-2 text-[10px] text-[#555]">Polls every 30s.</div>
             </div>
             <div className="ob-glass rounded-xl p-4 lg:col-span-2">
               <div className="flex items-center justify-between"><div className="text-sm font-semibold text-[#e5e5e5]">Recent Jobs</div><A href="/jobs">View all</A></div>
@@ -305,28 +324,38 @@ export default function DashboardPage() {
                 <table className="w-full text-sm">
                   <thead className="text-left text-[#888]"><tr><th className="p-2 text-xs">Skill</th><th className="p-2 text-xs">Version</th><th className="p-2 text-xs">Status</th><th className="p-2 text-xs">When</th></tr></thead>
                   <tbody>
-                    {(status?.jobs ?? []).slice(0, 10).map((j: any) => (
+                    {jobQueue.jobs.slice(0, 10).map((j) => (
                       <tr key={j.id} className="border-t border-[#1e1e1e]">
                         <td className="p-2 text-[#e5e5e5]">{j.skill ?? '--'}</td><td className="p-2 text-[#e5e5e5]">{j.version ?? '--'}</td>
                         <td className="p-2"><Badge tone={j.status === 'SUCCEEDED' ? 'green' : j.status === 'FAILED' ? 'red' : j.status === 'RUNNING' ? 'blue' : 'yellow'}>{j.status}</Badge></td>
                         <td className="p-2 text-xs text-[#888]">{j.createdAt ? new Date(j.createdAt).toLocaleString() : '--'}</td>
                       </tr>
                     ))}
-                    {(status?.jobs ?? []).length === 0 && <tr><td className="p-4 text-[#555]" colSpan={4}>No jobs yet.</td></tr>}
+                    {jobQueue.jobs.length === 0 && <tr><td className="p-4 text-[#555]" colSpan={4}>No jobs yet.</td></tr>}
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          {/* Logs */}
+          {/* Recent Activity (replaces Recent Logs) */}
           <div className="ob-glass rounded-xl p-4">
-            <div className="flex items-center justify-between"><div className="text-sm font-semibold text-[#e5e5e5]">Recent Logs</div><A href="/logs">View logs</A></div>
+            <div className="flex items-center justify-between">
+              <div className="text-sm font-semibold text-[#e5e5e5]">Recent Activity</div>
+              <A href="/logs">View logs</A>
+            </div>
             <ul className="mt-2 space-y-1 text-xs">
-              {(status?.logs ?? []).slice(0, 15).map((l: any) => (
-                <li key={l.id} className="flex justify-between gap-3"><span className="font-mono text-[#888]">[{l.level}]</span><span className="flex-1 text-[#e5e5e5]">{l.message}</span><span className="text-[#555]">{l.createdAt ? new Date(l.createdAt).toLocaleString() : ''}</span></li>
-              ))}
-              {(status?.logs ?? []).length === 0 && <li className="text-[#555]">No logs yet.</li>}
+              {activityFeed.length === 0 ? (
+                <li className="text-[#555]">No recent activity.</li>
+              ) : (
+                activityFeed.slice(0, 15).map((evt) => (
+                  <li key={evt.id} className="flex items-start justify-between gap-3 py-1 border-t border-[#1e1e1e] first:border-0">
+                    <span className="text-[#888] shrink-0 uppercase tracking-wide" style={{ fontSize: '10px' }}>{evt.channel}</span>
+                    <span className="flex-1 text-[#e5e5e5] truncate">{evt.text_preview}</span>
+                    <span className="text-[#555] shrink-0">{new Date(evt.timestamp).toLocaleTimeString()}</span>
+                  </li>
+                ))
+              )}
             </ul>
           </div>
         </>
