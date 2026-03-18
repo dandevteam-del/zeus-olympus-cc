@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-dashboard-01-PLAN.md
-last_updated: "2026-03-18T19:13:37.401Z"
+stopped_at: Completed 01-dashboard-02-PLAN.md
+last_updated: "2026-03-18T19:19:22.311Z"
 last_activity: 2026-03-18 — Roadmap created, 86 v1 requirements mapped across 8 phases
 progress:
   total_phases: 8
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
   percent: 50
 ---
 
@@ -51,6 +51,7 @@ Progress: [█████░░░░░] 50%
 
 *Updated after each plan completion*
 | Phase 01-dashboard P01 | 84 | 3 tasks | 4 files |
+| Phase 01-dashboard P02 | 8 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - Auth: AUTH_DISABLED=true for now (Daniel is sole user)
 - [Phase 01-dashboard]: Normalize jobs route to handle three Zeus response shapes via status string mapping
 - [Phase 01-dashboard]: Code-graph POST returns success:true even when VPS offline — rebuild is non-critical
+- [Phase 01-dashboard]: Poll /api/jobs and /api/audit via setInterval (not SSE) — SSE proxy cannot translate Zeus SSE format
+- [Phase 01-dashboard]: Activity Feed replaces Recent Logs — logs already have dedicated /logs page
 
 ### Pending Todos
 
@@ -77,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T19:13:37.398Z
-Stopped at: Completed 01-dashboard-01-PLAN.md
+Last session: 2026-03-18T19:19:22.309Z
+Stopped at: Completed 01-dashboard-02-PLAN.md
 Resume file: None
