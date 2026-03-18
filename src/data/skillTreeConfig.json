@@ -1,0 +1,49 @@
+{
+  "start": "core",
+  "nodes": [
+    {"id":"core","name":"Core","category":"core","difficulty":"easy","description":"Base systems: ingestion, install, verification.","prerequisites":[],"weight":"keystone","recommended_default":true},
+
+    {"id":"skill-ingestion","name":"Skill Ingestion","category":"core","difficulty":"easy","description":"Upload ZIP -> safely extract -> index -> queue.","prerequisites":["core"],"weight":"major","recommended_default":true},
+    {"id":"skill-install","name":"Skill Install","category":"core","difficulty":"easy","description":"Install extracted skills into workspace ./skills.","prerequisites":["skill-ingestion"],"weight":"major","recommended_default":true},
+    {"id":"gateway-reload","name":"Gateway Reload Ritual","category":"core","difficulty":"easy","description":"Manual restart + verify discovery.","prerequisites":["skill-install"],"weight":"minor","recommended_default":true},
+
+    {"id":"summarize","name":"Summarize","category":"content","difficulty":"easy","description":"Extract + summarize from URLs/files.","prerequisites":["core"],"weight":"major","recommended_default":true},
+    {"id":"openai-whisper-api","name":"Whisper API","category":"audio","difficulty":"medium","description":"Transcribe audio via API.","prerequisites":["summarize"],"weight":"major","recommended_default":true},
+    {"id":"video-frames","name":"Video Frames","category":"media","difficulty":"easy","description":"Extract frames/clips from video.","prerequisites":["summarize"],"weight":"minor","recommended_default":false},
+
+    {"id":"gog","name":"Google Workspace","category":"ops","difficulty":"medium","description":"Gmail/Calendar/Drive automation.","prerequisites":["core"],"weight":"major","recommended_default":true},
+    {"id":"notion","name":"Notion","category":"ops","difficulty":"easy","description":"Create/manage pages and databases.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+
+    {"id":"github","name":"GitHub","category":"dev","difficulty":"easy","description":"Issues, PRs, runs, API.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+    {"id":"coding-agent","name":"Coding Agent","category":"dev","difficulty":"hard","description":"Run coding agents (Codex/Claude Code/etc.).","prerequisites":["github"],"weight":"keystone","recommended_default":true},
+
+    {"id":"local-places","name":"Local Places","category":"data","difficulty":"easy","description":"Search local businesses via Places proxy.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+    {"id":"goplaces","name":"Google Places","category":"data","difficulty":"medium","description":"Places API queries.","prerequisites":["local-places"],"weight":"major","recommended_default":false},
+
+    {"id":"skill-creator","name":"Skill Creator","category":"meta","difficulty":"medium","description":"Create/update AgentSkills packages.","prerequisites":["skill-install"],"weight":"major","recommended_default":true},
+    {"id":"zeushub","name":"ZeusHub","category":"meta","difficulty":"easy","description":"Search/install/sync skills.","prerequisites":["skill-creator"],"weight":"minor","recommended_default":false},
+
+    {"id":"design-forge","name":"Design Forge","category":"design","difficulty":"hard","description":"(Future) UI kits, landing pages, and aesthetic buildouts.","prerequisites":["core"],"weight":"keystone","recommended_default":true},
+    {"id":"brand-sigil","name":"Brand Sigil","category":"design","difficulty":"medium","description":"(Future) Brand system + component library.","prerequisites":["design-forge"],"weight":"major","recommended_default":true},
+
+    {"id":"dealflow-hunter","name":"Dealflow Hunter","category":"dealflow","difficulty":"hard","description":"(Future) Source->enrich->qualify targets.","prerequisites":["gog","goplaces"],"weight":"keystone","recommended_default":true},
+    {"id":"underwriting-sage","name":"Underwriting Sage","category":"finance","difficulty":"hard","description":"(Future) Normalize financials + underwriting outputs.","prerequisites":["dealflow-hunter"],"weight":"keystone","recommended_default":true},
+
+    {"id":"slack","name":"Slack","category":"ops","difficulty":"easy","description":"React, pin, message via Slack.","prerequisites":["gog"],"weight":"minor","recommended_default":false},
+    {"id":"weather","name":"Weather","category":"ops","difficulty":"easy","description":"Forecasts without an API key.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+
+    {"id":"nano-pdf","name":"Nano PDF","category":"docs","difficulty":"easy","description":"Edit PDFs with natural language.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+    {"id":"nano-banana-pro","name":"Nano Banana Pro","category":"media","difficulty":"medium","description":"Generate/edit images.","prerequisites":["core"],"weight":"major","recommended_default":false},
+
+    {"id":"camsnap","name":"CamSnap","category":"security","difficulty":"medium","description":"Capture frames/clips from cameras.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+    {"id":"peekaboo","name":"Peekaboo","category":"ops","difficulty":"medium","description":"Automate macOS UI.","prerequisites":["core"],"weight":"major","recommended_default":false},
+
+    {"id":"bird","name":"Bird","category":"growth","difficulty":"medium","description":"X/Twitter reading/searching/posting.","prerequisites":["core"],"weight":"minor","recommended_default":false},
+    {"id":"openai-image-gen","name":"OpenAI Image Gen","category":"media","difficulty":"medium","description":"Batch image generation.","prerequisites":["nano-banana-pro"],"weight":"minor","recommended_default":false},
+
+    {"id":"workflow-orchestrator","name":"Workflow Orchestrator","category":"ops","difficulty":"hard","description":"(Future) End-to-end ops pipelines across tools.","prerequisites":["gog","notion","slack"],"weight":"keystone","recommended_default":true},
+    {"id":"compliance-warden","name":"Compliance Warden","category":"meta","difficulty":"hard","description":"(Future) Policy checks + approval gates.","prerequisites":["workflow-orchestrator"],"weight":"major","recommended_default":false},
+
+    {"id":"youtube-6","name":"YouTube 6","category":"audio","difficulty":"easy","description":"(User skill) Transcript tooling.","prerequisites":["summarize"],"weight":"minor","recommended_default":true}
+  ]
+}

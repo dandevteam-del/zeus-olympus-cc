@@ -1,0 +1,81 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: cc
+      POSTGRES_DB: control_center
+    ports:
+      - "5433:5432"
+    volumes:
+      - cc_pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    ports:
+      - "6380:6379"
+    volumes:
+      - cc_redis:/data
+  web:
+    image: node:20-alpine
+    working_dir: /app
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://cc:cc@postgres:5432/control_center?schema=public
+      REDIS_URL: redis://redis:6379
+      AUTH_DISABLED: "1"
+      NEXTAUTH_URL: http://localhost:3001
+      NEXTAUTH_SECRET: dev-secret-change-me
+      STORAGE_ROOT: /app/storage
+      SKILLS_WORKSPACE_ROOT: /workspace-skills
+      MAX_ZIP_BYTES: "52428800"
+      MAX_EXTRACTED_BYTES: "262144000"
+      ALLOWED_EXTENSIONS: ".md,.txt,.json,.js,.ts,.tsx,.mjs,.cjs,.py,.yml,.yaml,.png,.jpg,.jpeg,.gif,.webp,.pdf"
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123!
+      LOG_RETENTION_DAYS: "14"
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./:/app
+      - cc_storage:/app/storage
+      - cc_node_modules:/app/node_modules
+      - ../skills:/workspace-skills
+    depends_on:
+      - postgres
+      - redis
+    command: sh -lc "npm install && npx prisma generate && npx prisma migrate deploy && npm run db:seed && npm run dev"
+  worker:
+    image: node:20-alpine
+    working_dir: /app
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://cc:cc@postgres:5432/control_center?schema=public
+      REDIS_URL: redis://redis:6379
+
+      # Auth is disabled for local testing, but the worker imports shared env validation.
+      AUTH_DISABLED: "1"
+      NEXTAUTH_URL: http://localhost:3001
+      NEXTAUTH_SECRET: dev-secret-change-me
+
+      STORAGE_ROOT: /app/storage
+      SKILLS_WORKSPACE_ROOT: /workspace-skills
+      MAX_ZIP_BYTES: "52428800"
+      MAX_EXTRACTED_BYTES: "262144000"
+      ALLOWED_EXTENSIONS: ".md,.txt,.json,.js,.ts,.tsx,.mjs,.cjs,.py,.yml,.yaml,.png,.jpg,.jpeg,.gif,.webp,.pdf"
+      LOG_RETENTION_DAYS: "14"
+    volumes:
+      - ./:/app
+      - cc_storage:/app/storage
+      - cc_worker_node_modules:/app/node_modules
+      - ../skills:/workspace-skills
+    depends_on:
+      - postgres
+      - redis
+    command: sh -lc "npm install && npx prisma generate && npx prisma migrate deploy && npm run worker"
+
+volumes:
+  cc_pgdata:
+  cc_redis:
+  cc_storage:
+  cc_node_modules:
+  cc_worker_node_modules:

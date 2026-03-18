@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Security Scan Report — https://lovable.dev</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6}
+    .container{max-width:900px;margin:0 auto;padding:40px 20px}
+    .header{text-align:center;margin-bottom:48px}
+    .brand{color:#c1ff72;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+    h1{font-size:28px;margin:12px 0}
+    .meta{color:#71717a;font-size:13px}
+    .score-ring{width:160px;height:160px;border-radius:50%;border:6px solid #ef4444;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:24px auto}
+    .score-num{font-size:48px;font-weight:800;color:#ef4444}
+    .score-label{font-size:12px;color:#ef4444;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0}
+    .summary-card{background:#111;border-radius:12px;padding:16px;text-align:center}
+    .summary-card .num{font-size:28px;font-weight:700}
+    .summary-card .label{font-size:11px;color:#71717a;text-transform:uppercase;letter-spacing:1px}
+    .section{margin-top:40px}
+    .section h2{font-size:20px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.08)}
+    .tech-stack{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .footer{text-align:center;margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);color:#71717a;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Opulent Bots — Security Scanner</div>
+      <h1>Vulnerability Report</h1>
+      <div class="meta">https://lovable.dev — Scanned 2026-02-22T00:12:00.307Z — DEEP scan</div>
+    </div>
+    <div class="score-ring">
+      <div class="score-num">100</div>
+      <div class="score-label">CRITICAL</div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="num" style="color:#ef4444">0</div><div class="label">Critical</div></div>
+      <div class="summary-card"><div class="num" style="color:#f97316">18</div><div class="label">High</div></div>
+      <div class="summary-card"><div class="num" style="color:#eab308">21</div><div class="label">Medium</div></div>
+      <div class="summary-card"><div class="num" style="color:#3b82f6">10</div><div class="label">Low/Info</div></div>
+    </div>
+    <div class="section"><h2>Detected Technology Stack</h2><div class="tech-stack"><span style="background:#1a1a1a;color:#c1ff72;padding:4px 12px;border-radius:9999px;font-size:12px;border:1px solid rgba(193,255,114,0.2);">cloudflare</span> <span style="background:#1a1a1a;color:#c1ff72;padding:4px 12px;border-radius:9999px;font-size:12px;border:1px solid rgba(193,255,114,0.2);">Next.js</span> <span style="background:#1a1a1a;color:#c1ff72;padding:4px 12px;border-radius:9999px;font-size:12px;border:1px solid rgba(193,255,114,0.2);">Next.js</span> <span style="background:#1a1a1a;color:#c1ff72;padding:4px 12px;border-radius:9999px;font-size:12px;border:1px solid rgba(193,255,114,0.2);">Tailwind CSS</span> <span style="background:#1a1a1a;color:#c1ff72;padding:4px 12px;border-radius:9999px;font-size:12px;border:1px solid rgba(193,255,114,0.2);">Supabase</span></div></div>
+    <div class="section"><h2>Findings (49)</h2>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed GitHub OAuth</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A GitHub OAuth was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">6505c81db854486c540579e8331eb5b33792c8d9</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Vercel Token</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Vercel Token was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">VERCEL_ENV:tD.env.VERCEL_ENV;return t?`v...panEnableAutoFinish&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">API_KEY:&quot;auth/invalid-api-key&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;auth/invalid-custom-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">PASSWORD:&quot;auth/wrong-password&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">PASSWORD:&quot;auth/weak-password&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;auth/missing-recaptcha-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;auth/invalid-recaptcha-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">PASSWORD:&quot;missing-password&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;invalid-credential&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;invalid-user-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;missing-recaptcha-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">TOKEN:&quot;invalid-recaptcha-token&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Google API Key</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Google API Key was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">AIzaSyBQNjlw9Vp4tP4VVeANzyPJnqbG2wLbYPw</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Google API Key</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Google API Key was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">AIzaSyC8MAnZTLUBttWHlEIMl0u8gGI0R5oGnXU</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">apiKey:&quot;AIzaSyBQNjlw9Vp4tP4VVeANzyPJnqbG2wLbYPw&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Generic Secret Assignment</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Generic Secret Assignment was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">apiKey:&quot;AIzaSyC8MAnZTLUBttWHlEIMl0u8gGI0R5oGnXU&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #f97316;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟠</span>
+          <span style="color:#f97316;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">high</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing Content-Security-Policy Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Prevents XSS and injection attacks. This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;Content-Security-Policy&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the Content-Security-Policy header to your server response. Start with: Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">apiKey:&quot;AIzaSyBQNjlw9Vp4tP4VVeANzyPJnqbG2wLbYPw&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">authDomain:&quot;auth.lovable.dev&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">storageBucket:&quot;gpt-engineer-390607.appspot.com&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">messagingSenderId:&quot;288002387414&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">appId:&quot;1:288002387414:web:231da37c38c486ca814877&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">apiKey:&quot;AIzaSyC8MAnZTLUBttWHlEIMl0u8gGI0R5oGnXU&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">authDomain:&quot;gpt-engineer-dev.firebaseapp.com&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">storageBucket:&quot;gpt-engineer-dev.appspot.com&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">messagingSenderId:&quot;435422046193&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed Firebase Config</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">A Firebase Config was found in client-side JavaScript. This key is visible to anyone who loads your site.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">appId:&quot;1:435422046193:web:36e2c4049799e14110c650&quot;</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Move this key to server-side environment variables. Never include secrets in client-side bundles.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Source Map Exposed</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">JavaScript source map file is publicly accessible, potentially exposing original source code.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/app-data/static/web-vitals.js.map</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove sourceMappingURL comments from production builds or restrict access to .map files.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Source Map Exposed</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">JavaScript source map file is publicly accessible, potentially exposing original source code.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/app-data/static/surveys.js.map</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove sourceMappingURL comments from production builds or restrict access to .map files.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Source Map Exposed</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">JavaScript source map file is publicly accessible, potentially exposing original source code.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/app-data/static/dead-clicks-autocapture.js.map</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove sourceMappingURL comments from production builds or restrict access to .map files.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Source Map Exposed</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">JavaScript source map file is publicly accessible, potentially exposing original source code.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/app-data/static/image-bitmap-data-url-worker-IJpC7g_b.js.map/n',cs=%22undefined%22!=typeof</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove sourceMappingURL comments from production builds or restrict access to .map files.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing X-Frame-Options Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Prevents clickjacking attacks. This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;X-Frame-Options&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the X-Frame-Options header to your server response. Add: X-Frame-Options: DENY (or SAMEORIGIN if you need iframes)</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing X-Content-Type-Options Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Prevents MIME-type sniffing. This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;X-Content-Type-Options&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the X-Content-Type-Options header to your server response. Add: X-Content-Type-Options: nosniff</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Cookie "NEXT_LOCALE" Missing HttpOnly</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Cookie accessible via JavaScript, vulnerable to XSS theft.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">NEXT_LOCALE=en</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the HttpOnly flag to this cookie.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Cookie "USER_COUNTRY" Missing HttpOnly</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Cookie accessible via JavaScript, vulnerable to XSS theft.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">USER_COUNTRY=US</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the HttpOnly flag to this cookie.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Cookie "USER_CURRENCY" Missing HttpOnly</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Cookie accessible via JavaScript, vulnerable to XSS theft.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">USER_CURRENCY=USD</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the HttpOnly flag to this cookie.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Cookie "rs_visitor_id" Missing HttpOnly</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Cookie accessible via JavaScript, vulnerable to XSS theft.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">rs_visitor_id=c775052f-c910-4635-8e1f-e71654a2c859</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the HttpOnly flag to this cookie.</p>
+      </div>
+      <div style="border-left:4px solid #eab308;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🟡</span>
+          <span style="color:#eab308;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">medium</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">CDN Scripts Without Subresource Integrity</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">1 CDN-hosted script(s) lack SRI hashes. If the CDN is compromised, malicious code could be injected.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://www.dubcdn.com/analytics/script.conversion-tracking.js</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add integrity="sha384-..." and crossorigin="anonymous" attributes to CDN script tags.</p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing Referrer-Policy Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Controls referrer information leakage. This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;Referrer-Policy&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the Referrer-Policy header to your server response. Add: Referrer-Policy: strict-origin-when-cross-origin</p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing Permissions-Policy Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Controls browser feature permissions. This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;Permissions-Policy&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the Permissions-Policy header to your server response. Add: Permissions-Policy: camera=(), microphone=(), geolocation=()</p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Missing X-XSS-Protection Header</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Legacy XSS protection (deprecated but informative). This header is not set.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">Header &quot;X-XSS-Protection&quot; not found in response</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add the X-XSS-Protection header to your server response. </p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Server Info Leaked: server</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">The "server" header reveals server technology, making targeted attacks easier.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">server: cloudflare</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove or suppress the "server" header in your server config.</p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Server Info Leaked: x-powered-by</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">The "x-powered-by" header reveals server technology, making targeted attacks easier.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">x-powered-by: Next.js</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Remove or suppress the "x-powered-by" header in your server config.</p>
+      </div>
+      <div style="border-left:4px solid #3b82f6;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">🔵</span>
+          <span style="color:#3b82f6;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">low</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Cookie "__cf_bm" Missing SameSite</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Cookie vulnerable to CSRF attacks.</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">__cf_bm=Mj1XoxkdNxbY9kx8m_LRItkGT42OXbIbjBsw7L._fNg-1771719117.3726492-1.0.1.1-Q48TQ1PTFAJMA41vlRzorZ6xmQjy0Diw8HlS3s23Tr2tTFqqrojkCk2nQKcdecaw82AGNyj_VRrr.p1Y_YxusHKqSgZYSNHoXbxDLoVZNXTRbiVslIQFYEwfIpEPWYiI</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Add SameSite=Lax or SameSite=Strict to this cookie.</p>
+      </div>
+      <div style="border-left:4px solid #6b7280;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">ℹ️</span>
+          <span style="color:#6b7280;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">info</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed File: /sitemap.xml</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Site map</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/sitemap.xml returned HTTP 200 (175502 bytes)</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Block access to /sitemap.xml in your server config or remove the file from production.</p>
+      </div>
+      <div style="border-left:4px solid #6b7280;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">ℹ️</span>
+          <span style="color:#6b7280;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">info</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed File: /robots.txt</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Robot exclusion rules</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/robots.txt returned HTTP 200 (183 bytes)</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Block access to /robots.txt in your server config or remove the file from production.</p>
+      </div>
+      <div style="border-left:4px solid #6b7280;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">ℹ️</span>
+          <span style="color:#6b7280;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">info</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed File: /.well-known/security.txt</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Security policy (standard path)</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/.well-known/security.txt returned HTTP 200 (246 bytes)</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Block access to /.well-known/security.txt in your server config or remove the file from production.</p>
+      </div>
+      <div style="border-left:4px solid #6b7280;background:#111;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-size:14px;">ℹ️</span>
+          <span style="color:#6b7280;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;">info</span>
+          <span style="color:#fff;font-weight:600;font-size:15px;">Exposed File: /api/health</span>
+        </div>
+        <p style="color:#a1a1aa;font-size:13px;margin:0 0 8px 0;">Health check endpoint</p>
+        <pre style="background:#0a0a0a;color:#c1ff72;padding:8px 12px;border-radius:6px;font-size:12px;overflow-x:auto;margin:0 0 8px 0;white-space:pre-wrap;word-break:break-all;">https://lovable.dev/api/health returned HTTP 200 (15 bytes)</pre>
+        <p style="color:#22c55e;font-size:12px;margin:0;"><strong>Fix:</strong> Block access to /api/health in your server config or remove the file from production.</p>
+      </div></div>
+    <div class="footer">
+      <p>Generated by <strong style="color:#c1ff72">Opulent Bots Security Scanner</strong> v1.0.0</p>
+      <p style="margin-top:4px;">opulentbots.ai — AI business consultants</p>
+    </div>
+  </div>
+</body>
+</html>

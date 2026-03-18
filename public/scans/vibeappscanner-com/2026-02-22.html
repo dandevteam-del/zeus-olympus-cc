@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Security Scan Report — https://vibeappscanner.com</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:40px 20px}
+.container{max-width:800px;margin:0 auto}
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:28px;margin-bottom:8px;background:linear-gradient(135deg,#c1ff72,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .url{color:#a1a1aa;font-size:14px;word-break:break-all}
+.grade-card{display:flex;justify-content:center;gap:40px;margin:30px 0;padding:30px;background:#111;border-radius:16px;border:1px solid #333}
+.grade-circle{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.stat{text-align:center}
+.stat .number{font-size:32px;font-weight:700}
+.stat .label{color:#a1a1aa;font-size:13px;margin-top:4px}
+.severity-bar{display:flex;gap:12px;justify-content:center;margin:20px 0 40px;flex-wrap:wrap}
+.sev-chip{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600}
+.section{margin-bottom:30px}
+.section h2{font-size:20px;margin-bottom:16px;color:#fff}
+.footer{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid #333;color:#71717a;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Vibe Security Scanner</h1>
+    <p class="url">https://vibeappscanner.com</p>
+    <p style="color:#71717a;font-size:12px;margin-top:8px;">Scanned on 2026-02-22 | Level: launch | Duration: 6.7s</p>
+  </div>
+  <div class="grade-card">
+    <div class="stat">
+      <div class="grade-circle" style="border:4px solid #ef4444;color:#ef4444">F</div>
+      <div class="label">Security Grade</div>
+    </div>
+    <div class="stat">
+      <div class="number" style="color:#ef4444">100</div>
+      <div class="label">Risk Score (0-100)</div>
+    </div>
+    <div class="stat">
+      <div class="number">13</div>
+      <div class="label">Total Findings</div>
+    </div>
+  </div>
+  <div class="severity-bar">
+    <span class="sev-chip" style="background:#ef444422;color:#ef4444">2 Critical</span>
+    <span class="sev-chip" style="background:#f9731622;color:#f97316">4 High</span>
+    
+    <span class="sev-chip" style="background:#3b82f622;color:#3b82f6">1 Low</span>
+    <span class="sev-chip" style="background:#6b728022;color:#6b7280">6 Info</span>
+  </div>
+  <div class="section">
+    <h2>Findings</h2>
+    
+    <div style="border:1px solid #333;border-left:4px solid #ef4444;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Supabase Service Role Key Found in JS Bundle</strong>
+        <span style="background:#ef444422;color:#ef4444;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">critical</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/4827-ff9bd94a3743af77.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #ef4444;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Supabase Service Role Key Found in JS Bundle</strong>
+        <span style="background:#ef444422;color:#ef4444;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">critical</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/app/layout-9046c453c1eb88eb.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #f97316;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Generic Secret Assignment Found in JS Bundle</strong>
+        <span style="background:#f9731622;color:#f97316;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">high</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/4227-b7759b0bf3509524.js
+Pattern: access_t...ken"</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #f97316;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Hardcoded JWT Found in JS Bundle</strong>
+        <span style="background:#f9731622;color:#f97316;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">high</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/4827-ff9bd94a3743af77.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #f97316;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Hardcoded JWT Found in JS Bundle</strong>
+        <span style="background:#f9731622;color:#f97316;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">high</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/app/layout-9046c453c1eb88eb.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #f97316;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">No Rate Limiting on Auth Endpoint</strong>
+        <span style="background:#f9731622;color:#f97316;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">high</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">/auth/login does not appear to rate-limit login attempts. Vulnerable to brute-force attacks.</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Add rate limiting to authentication endpoints. Use a library like express-rate-limit or implement at the CDN level (Cloudflare, Vercel).</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #3b82f6;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Information Disclosure: server</strong>
+        <span style="background:#3b82f622;color:#3b82f6;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">low</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Header "server" reveals: cloudflare</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Remove or obfuscate the "server" header to prevent technology fingerprinting.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Exposed: /.well-known/security.txt</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Security contact info — accessible at /.well-known/security.txt</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Block access to /.well-known/security.txt in your web server configuration. For Vercel: add to vercel.json rewrites. For Nginx: add deny rule. For Next.js: configure in next.config.js headers.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Exposed: /robots.txt</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Robots file (information disclosure) — accessible at /robots.txt</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Block access to /robots.txt in your web server configuration. For Vercel: add to vercel.json rewrites. For Nginx: add deny rule. For Next.js: configure in next.config.js headers.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Exposed: /sitemap.xml</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Sitemap (endpoint disclosure) — accessible at /sitemap.xml</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Block access to /sitemap.xml in your web server configuration. For Vercel: add to vercel.json rewrites. For Nginx: add deny rule. For Next.js: configure in next.config.js headers.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Supabase Anon Key (public) Found in JS Bundle</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/4827-ff9bd94a3743af77.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Supabase Anon Key (public) Found in JS Bundle</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">Detected in bundle: https://vibeappscanner.com/_next/static/chunks/app/layout-9046c453c1eb88eb.js
+Pattern: eyJhbGci...dMlQ</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">This secret is compiled into your JavaScript bundle and visible to anyone. Move it to a server-side API route. Never import secrets in client-side code.</p>
+      </div>
+    </div>
+  
+    <div style="border:1px solid #333;border-left:4px solid #6b7280;border-radius:8px;padding:16px;margin-bottom:12px;background:#1a1a1a;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:15px;">Framework Detected: Next.js</strong>
+        <span style="background:#6b728022;color:#6b7280;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;text-transform:uppercase;">info</span>
+      </div>
+      <p style="color:#a1a1aa;margin:4px 0;font-size:13px;">The application appears to use Next.js. This helps attackers target framework-specific vulnerabilities.</p>
+      <div style="background:#111;border-radius:6px;padding:10px;margin-top:8px;">
+        <strong style="color:#c1ff72;font-size:12px;">FIX:</strong>
+        <p style="color:#d4d4d8;margin:4px 0 0;font-size:13px;">Consider removing Next.js-specific identifiers from production builds where possible.</p>
+      </div>
+    </div>
+  
+  </div>
+  <div class="footer">
+    <p>Generated by Vibe Security Scanner v1.0.0 | Powered by Opulent Bots</p>
+    <p style="margin-top:4px;">This report is for informational purposes. Always verify findings manually.</p>
+  </div>
+</div>
+</body>
+</html>

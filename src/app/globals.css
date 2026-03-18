@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ob-blue: #3d7eff;
+  --ob-purple: #7c3aed;
+  --ob-dark: #0a0a0a;
+  --ob-surface: #111111;
+  --ob-border: #1e1e1e;
+  --ob-text: #e5e5e5;
+  --ob-muted: #888888;
+}
+
+body {
+  @apply bg-[#0a0a0a] text-[#e5e5e5];
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.ob-gradient-text {
+  background: linear-gradient(135deg, var(--ob-blue), var(--ob-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ob-gradient-bg {
+  background: linear-gradient(135deg, var(--ob-blue), var(--ob-purple));
+}
+
+.ob-glass {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ob-border);
+}
+
+.ob-glow {
+  box-shadow: 0 0 30px rgba(61, 126, 255, 0.15), 0 0 60px rgba(124, 58, 237, 0.08);
+}
+
+/* JARVIS HUD */
+:root {
+  --jarvis-cyan: #00f0ff;
+  --jarvis-blue: #3d7eff;
+  --jarvis-violet: #7c3aed;
+  --jarvis-bg: #020617;
+  --jarvis-surface: rgba(2, 6, 23, 0.85);
+}
+
+.jarvis-root {
+  background: var(--jarvis-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 240, 255, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(124, 58, 237, 0.02) 0%, transparent 60%);
+}
+
+.jarvis-glass {
+  background: var(--jarvis-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.08);
+  border-radius: 12px;
+}
+
+.jarvis-glass:hover { border-color: rgba(0, 240, 255, 0.15); }
+
+.jarvis-glow { box-shadow: 0 0 20px rgba(0, 240, 255, 0.08), 0 0 40px rgba(0, 240, 255, 0.04); }
+
+.jarvis-text {
+  background: linear-gradient(135deg, var(--jarvis-cyan), var(--jarvis-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes jarvis-ring-1 { from { transform: rotateX(70deg) rotateZ(0deg); } to { transform: rotateX(70deg) rotateZ(360deg); } }
+@keyframes jarvis-ring-2 { from { transform: rotateX(80deg) rotateY(30deg) rotateZ(0deg); } to { transform: rotateX(80deg) rotateY(30deg) rotateZ(-360deg); } }
+@keyframes jarvis-ring-3 { from { transform: rotateX(60deg) rotateY(-20deg) rotateZ(0deg); } to { transform: rotateX(60deg) rotateY(-20deg) rotateZ(360deg); } }
+@keyframes jarvis-pulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes jarvis-pulse-fast { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes jarvis-scan { 0% { top: -2px; opacity: 0; } 10% { opacity: 0.4; } 90% { opacity: 0.4; } 100% { top: 100%; opacity: 0; } }
+@keyframes jarvis-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes jarvis-bracket-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+.jarvis-dot-pulse { animation: jarvis-dot-blink 2s ease-in-out infinite; }
+@keyframes jarvis-dot-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.jarvis-scroll::-webkit-scrollbar { width: 3px; }
+.jarvis-scroll::-webkit-scrollbar-track { background: transparent; }
+.jarvis-scroll::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.15); border-radius: 3px; }
+.jarvis-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.3); }
+
+/* ReactFlow dark theme overrides */
+.react-flow__pane { cursor: grab; }
+.react-flow__pane:active { cursor: grabbing; }
+.react-flow__edge-path { stroke: #333 !important; }
+.react-flow__edge.selected .react-flow__edge-path { stroke: #3d7eff !important; }
+.react-flow__edge:hover .react-flow__edge-path { stroke: #555 !important; }
+.react-flow__handle { transition: all 0.15s ease; }
+.react-flow__controls { gap: 2px; }
+.react-flow__controls button { width: 28px !important; height: 28px !important; }
+.react-flow__controls button svg { fill: #888 !important; }
+.react-flow__controls button:hover svg { fill: #e5e5e5 !important; }
+.react-flow__minimap { border-radius: 8px !important; overflow: hidden; }
+.react-flow__attribution { display: none !important; }
+.react-flow__selection { background: rgba(61, 126, 255, 0.08) !important; border: 1px solid rgba(61, 126, 255, 0.3) !important; }

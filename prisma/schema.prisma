@@ -1,0 +1,422 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum SkillStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum IngestStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+enum LogLevel {
+  DEBUG
+  INFO
+  WARN
+  ERROR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+
+  skillVersions SkillVersion[] @relation("SkillVersionCreatedBy")
+  auditLogs     AuditLog[]
+
+  ownedCards Card[] @relation("CardOwnerUser")
+}
+
+model Skill {
+  id               String      @id @default(cuid())
+  name             String      @unique
+  description      String
+  status           SkillStatus @default(DRAFT)
+  currentVersionId String?     @unique
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  // Points to a specific SkillVersion (by id) considered "current".
+  currentVersion SkillVersion? @relation("SkillCurrentVersion", fields: [currentVersionId], references: [id])
+
+  // The normal one-to-many relationship of Skill -> SkillVersion records.
+  versions   SkillVersion[] @relation("SkillVersions")
+  ingestJobs IngestJob[]
+  auditLogs  AuditLog[]
+  installs   SkillInstall[]
+}
+
+model SkillVersion {
+  id            String   @id @default(cuid())
+  skillId       String
+  versionNumber Int
+  notes         String?
+  zipSha256     String
+  storagePath   String
+  fileCount     Int
+  totalSize     BigInt
+  metadataJson  Json
+  createdAt     DateTime @default(now())
+  createdBy     String
+
+  // Many versions belong to one skill.
+  skill Skill @relation("SkillVersions", fields: [skillId], references: [id])
+
+  // Back-reference for Skill.currentVersion (no extra column needed here).
+  currentForSkill Skill? @relation("SkillCurrentVersion")
+
+  createdByUser User @relation("SkillVersionCreatedBy", fields: [createdBy], references: [id])
+
+  files      SkillFile[]
+  ingestJobs IngestJob[]
+  auditLogs  AuditLog[]
+  installs   SkillInstall[]
+
+  @@unique([skillId, versionNumber])
+  @@index([skillId, createdAt])
+  @@index([zipSha256])
+}
+
+model SkillFile {
+  id             String   @id @default(cuid())
+  skillVersionId String
+  path           String
+  sha256         String
+  size           BigInt
+  createdAt      DateTime @default(now())
+
+  skillVersion SkillVersion @relation(fields: [skillVersionId], references: [id])
+
+  @@unique([skillVersionId, path])
+  @@index([skillVersionId])
+}
+
+model IngestJob {
+  id             String       @id @default(cuid())
+  skillId        String
+  skillVersionId String
+  status         IngestStatus @default(PENDING)
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  errorText      String?
+  createdAt      DateTime     @default(now())
+
+  skill        Skill        @relation(fields: [skillId], references: [id])
+  skillVersion SkillVersion @relation(fields: [skillVersionId], references: [id])
+
+  @@index([skillId, createdAt])
+  @@index([skillVersionId])
+}
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  actorId        String?
+  actionType     String
+  skillId        String?
+  skillVersionId String?
+  detailsJson    Json
+  createdAt      DateTime @default(now())
+
+  actor        User?         @relation(fields: [actorId], references: [id])
+  skill        Skill?        @relation(fields: [skillId], references: [id])
+  skillVersion SkillVersion? @relation(fields: [skillVersionId], references: [id])
+
+  @@index([createdAt])
+  @@index([skillId])
+}
+
+model SkillInstall {
+  id             String   @id @default(cuid())
+  skillId        String
+  skillVersionId String   @unique
+  versionNumber  Int
+  installPath    String
+  installedAt    DateTime @default(now())
+
+  skill        Skill        @relation(fields: [skillId], references: [id])
+  skillVersion SkillVersion @relation(fields: [skillVersionId], references: [id])
+
+  @@index([skillId, installedAt])
+}
+
+model AppLog {
+  id        String   @id @default(cuid())
+  level     LogLevel @default(INFO)
+  message   String
+  metaJson  Json
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([level])
+}
+
+// ==========================
+// EXECUTION OS (Game-Grade)
+// ==========================
+
+enum CardStatus {
+  BACKLOG
+  NEXT
+  DOING
+  BLOCKED
+  REVIEW
+  DONE
+  UNLOCKED
+}
+
+enum ObjectiveTag {
+  D1_TO_10     @map("$1->$10")
+  D10_TO_1K    @map("$10->$1K")
+  D1K_TO_100K  @map("$1K->$100K")
+  D100K_TO_10M @map("$100K->$10M")
+  D10M_TO_100M @map("$10M->$100M")
+}
+
+enum RoiClass {
+  DIRECT_REVENUE
+  INDIRECT_REVENUE
+  INFRASTRUCTURE
+  LEARNING
+  DISCARDABLE
+}
+
+enum StrategicTag {
+  REVENUE
+  MARKETING
+  INFRA
+  RISK
+  LEARNING
+  SPEED
+}
+
+enum OwnerType {
+  HUMAN
+  AGENT
+}
+
+enum AgentType {
+  RESEARCH
+  BUILD
+  CRITIQUE
+  AUTOMATE
+  AUDIT
+  GROWTH
+}
+
+enum AgentMode {
+  DECISION
+  BUILD
+}
+
+enum AgentRunStatus {
+  QUEUED
+  RUNNING
+  FAILED
+  COMPLETED
+}
+
+enum ArtifactType {
+  DOC
+  CODE
+  LINK
+  FILE
+  SCREENSHOT
+  DATASET
+}
+
+enum LearningSource {
+  AGENT_RUN
+  HUMAN
+}
+
+enum MetricEventType {
+  REVENUE
+  LEAD
+  CALL_BOOKED
+  CONVERSION
+  SYSTEM_VELOCITY
+}
+
+model Agent {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ownedCards Card[] @relation("CardOwnerAgent")
+}
+
+model Card {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  status      CardStatus @default(BACKLOG)
+
+  // Owner: supports human OR agent (store separately for Prisma relation safety)
+  ownerType    OwnerType @default(HUMAN)
+  ownerUserId  String?
+  ownerAgentId String?
+
+  objectiveTag ObjectiveTag
+  roiClass     RoiClass
+
+  acceptanceCriteria Json?
+  strategicTags      StrategicTag[]
+
+  // Time tracking
+  timeEstimateMin   Int?
+  timeSpentHumanMin Int  @default(0)
+  timeSpentAgentMin Int  @default(0)
+
+  // Game layer
+  xpValue Int @default(0)
+
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+
+  // Weekly analytics linkage
+  weeklyRollupId String?
+
+  // Epic -> missions hierarchy
+  parentId String?
+
+  // Optional system flags (autonomy rules can write these)
+  systemDiscardable   Boolean @default(false)
+  systemDiscardReason String?
+
+  // Relations
+  agentRuns    AgentRun[]
+  artifacts    Artifact[]
+  metricEvents MetricEvent[]
+
+  weeklyRollup WeeklyRollup? @relation(fields: [weeklyRollupId], references: [id])
+
+  parent   Card?  @relation("CardHierarchy", fields: [parentId], references: [id])
+  children Card[] @relation("CardHierarchy")
+
+  ownerUser  User?  @relation("CardOwnerUser", fields: [ownerUserId], references: [id])
+  ownerAgent Agent? @relation("CardOwnerAgent", fields: [ownerAgentId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([objectiveTag, roiClass])
+  @@index([weeklyRollupId])
+  @@index([parentId])
+  @@index([ownerType])
+  @@index([ownerUserId])
+  @@index([ownerAgentId])
+}
+
+model AgentRun {
+  id        String         @id @default(cuid())
+  cardId    String
+  agentType AgentType
+  mode      AgentMode
+  status    AgentRunStatus @default(QUEUED)
+
+  constraints Json?
+  assumptions Json?
+
+  logs          String?
+  outputSummary String?
+
+  tokensUsed  Int?
+  computeCost Decimal? @db.Decimal(18, 6)
+
+  startedAt  DateTime?
+  finishedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  card      Card       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  artifacts Artifact[]
+  learnings Learning[]
+
+  @@index([cardId, createdAt])
+  @@index([status, createdAt])
+  @@index([agentType, mode])
+}
+
+model Artifact {
+  id         String       @id @default(cuid())
+  cardId     String
+  agentRunId String?
+  type       ArtifactType
+  pathOrUrl  String
+  summary    String?
+  createdAt  DateTime     @default(now())
+
+  card     Card      @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  agentRun AgentRun? @relation(fields: [agentRunId], references: [id], onDelete: SetNull)
+
+  @@index([cardId, createdAt])
+  @@index([agentRunId])
+  @@index([type])
+}
+
+model Learning {
+  id               String         @id @default(cuid())
+  agentRunId       String?
+  source           LearningSource
+  content          String
+  promotedToMemory Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+
+  agentRun AgentRun? @relation(fields: [agentRunId], references: [id], onDelete: SetNull)
+
+  @@index([promotedToMemory, createdAt])
+  @@index([agentRunId])
+}
+
+model WeeklyRollup {
+  id        String   @id @default(cuid())
+  weekStart DateTime
+  weekEnd   DateTime
+
+  revenueImpact Decimal? @db.Decimal(18, 2)
+  velocityScore Int? // system-defined score
+
+  blockedReasons  Json?
+  unlocksAchieved Json?
+  discardedItems  Json?
+
+  createdAt DateTime @default(now())
+
+  cards Card[]
+
+  @@unique([weekStart, weekEnd])
+  @@index([weekStart])
+}
+
+model MetricEvent {
+  id        String          @id @default(cuid())
+  type      MetricEventType
+  value     Decimal         @db.Decimal(18, 4)
+  source    String?
+  timestamp DateTime        @default(now())
+
+  cardId String?
+  card   Card?   @relation(fields: [cardId], references: [id], onDelete: SetNull)
+
+  @@index([type, timestamp])
+  @@index([cardId])
+}
