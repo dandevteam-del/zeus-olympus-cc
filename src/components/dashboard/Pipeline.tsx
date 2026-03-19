@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 
 type Lead = { id: string; firstName: string; lastName?: string; email?: string; industry?: string; company?: string; stage: string; campaign_name?: string }
 type FunnelEntry = { stage: string; count: number; pct: number; conversion_from_prev: number | null }
@@ -26,6 +27,8 @@ export function Pipeline() {
   const [loading, setLoading] = useState(true)
   const [totalLeads, setTotalLeads] = useState(0)
   const [updatingId, setUpdatingId] = useState<string | null>(null)
+  const [dragLeadId, setDragLeadId] = useState<string | null>(null)
+  const [dragOverStage, setDragOverStage] = useState<string | null>(null)
 
   const loadData = useCallback(async () => {
     setLoading(true)
@@ -62,6 +65,32 @@ export function Pipeline() {
     setUpdatingId(null)
   }
 
+  function handleDragStart(e: React.DragEvent, leadId: string) {
+    setDragLeadId(leadId)
+    e.dataTransfer.effectAllowed = 'move'
+  }
+
+  async function handleDrop(e: React.DragEvent, targetStage: string) {
+    e.preventDefault()
+    setDragOverStage(null)
+    if (!dragLeadId) return
+    const leadId = dragLeadId
+    const currentStage = Object.entries(leadsByStage).find(([, leads]) =>
+      leads.some(l => l.id === leadId)
+    )?.[0]
+    if (!currentStage || currentStage === targetStage) { setDragLeadId(null); return }
+    setUpdatingId(leadId)
+    setDragLeadId(null)
+    try {
+      await fetch(`/api/crm/leads/${leadId}/stage`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stage: targetStage }),
+      })
+      loadData()
+    } catch {}
+    setUpdatingId(null)
+  }
+
   if (loading) return <div className="flex items-center justify-center py-16 text-[#555] text-sm">Loading pipeline...</div>
 
   return (
@@ -85,18 +114,30 @@ export function Pipeline() {
       <div className="grid grid-cols-4 gap-3 overflow-x-auto" style={{ minWidth: '700px' }}>
         {STAGES.map(stage => {
           const stageLeads = leadsByStage[stage] || []
+          const isDropTarget = dragOverStage === stage
           return (
-            <div key={stage} className="min-w-0">
+            <div key={stage} className="min-w-0"
+              onDragOver={(e) => { e.preventDefault(); setDragOverStage(stage) }}
+              onDragLeave={() => setDragOverStage(null)}
+              onDrop={(e) => handleDrop(e, stage)}
+            >
               <div className={`px-3 py-2 rounded-t-lg text-xs font-semibold uppercase tracking-wide flex justify-between ${STAGE_HEADER_COLORS[stage]}`}>
                 <span>{stage.replace('_', ' ')}</span><span>{stageLeads.length}</span>
               </div>
-              <div className="border border-t-0 border-[#1e1e1e] rounded-b-lg bg-[#0d0d0d] p-2 space-y-2 min-h-24">
+              <div className={`border border-t-0 border-[#1e1e1e] rounded-b-lg bg-[#0d0d0d] p-2 space-y-2 min-h-24 transition-all ${isDropTarget ? 'ring-2 ring-blue-500/50' : ''}`}>
                 {stageLeads.slice(0, 15).map(lead => (
-                  <div key={lead.id} className="ob-glass rounded-lg p-2.5 text-xs">
-                    <div className="font-medium text-[#e5e5e5] truncate">{lead.firstName} {lead.lastName || ''}</div>
-                    {lead.email && <div className="text-[#555] truncate mt-0.5">{lead.email}</div>}
+                  <div key={lead.id}
+                    draggable
+                    onDragStart={(e) => handleDragStart(e, lead.id)}
+                    className={`ob-glass rounded-lg p-2.5 text-xs cursor-grab active:cursor-grabbing transition-opacity ${dragLeadId === lead.id ? 'opacity-50' : 'opacity-100'}`}
+                  >
+                    <Link href={`/crm/leads/${lead.id}`} className="font-medium text-[#e5e5e5] hover:text-blue-400 transition-colors text-xs truncate block">
+                      {lead.firstName} {lead.lastName || ''}
+                    </Link>
+                    {lead.company && <div className="text-[#666] text-xs truncate mt-0.5">{lead.company}</div>}
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {lead.industry && <span className="px-1.5 py-0.5 rounded text-xs bg-[#1a1a1a] text-[#888]">{lead.industry}</span>}
+                      <span className={`px-1.5 py-0.5 rounded text-xs ${STAGE_HEADER_COLORS[lead.stage]}`}>{lead.stage.replace('_', ' ')}</span>
                     </div>
                     {!['closed_won', 'closed_lost', 'dnc'].includes(stage) && NEXT_STAGE[stage] !== stage && (
                       <button onClick={() => moveToNextStage(lead)} disabled={updatingId === lead.id}
