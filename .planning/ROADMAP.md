@@ -49,7 +49,7 @@ Plans:
 - [ ] 02-01-PLAN.md — Add Lead POST API + Add Lead modal in Leads.tsx
 - [ ] 02-02-PLAN.md — Lead detail page at /crm/leads/[id] + GET single lead API
 - [ ] 02-03-PLAN.md — Pipeline drag-and-drop + enriched deal cards
-- [ ] 02-04-PLAN.md — New Campaign POST API + New Campaign modal in Campaigns.tsx
+- [x] 02-04-PLAN.md — New Campaign POST API + New Campaign modal in Campaigns.tsx
 - [ ] 02-05-PLAN.md — Campaign detail page at /crm/campaigns/[id] with timeline
 
 ### Phase 3: Workflows

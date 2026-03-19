@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-crm-03-PLAN.md
-last_updated: "2026-03-19T02:37:35.616Z"
+stopped_at: Completed 02-crm-04-PLAN.md
+last_updated: "2026-03-19T02:37:10Z"
 last_activity: 2026-03-18 — Roadmap created, 86 v1 requirements mapped across 8 phases
 progress:
   total_phases: 8
   completed_phases: 1
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
   percent: 50
 ---
 
@@ -55,6 +55,7 @@ Progress: [█████░░░░░] 50%
 | Phase 02-crm P01 | 8 | 2 tasks | 2 files |
 | Phase 02-crm P02 | 1 | 2 tasks | 3 files |
 | Phase 02-crm P03 | 6 | 1 tasks | 1 files |
+| Phase 02-crm P04 | 150 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase 02-crm]: Name-only link in leads table (not full row) to preserve stage select dropdown
 - [Phase 02-crm]: Use native HTML5 drag-and-drop only — no external dnd library to avoid npm install
 - [Phase 02-crm]: Capture dragLeadId in local var before state clear to avoid stale closure in async handleDrop
+- [Phase 02-crm]: NewCampaignModal defined inline in Campaigns.tsx — consistent with existing file structure
+- [Phase 02-crm]: Campaign name wrapped in Link (not full card) — preserves card click areas for future use
 
 ### Pending Todos
 
@@ -88,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T02:37:35.614Z
-Stopped at: Completed 02-crm-03-PLAN.md
+Last session: 2026-03-19T02:37:10Z
+Stopped at: Completed 02-crm-04-PLAN.md
 Resume file: None

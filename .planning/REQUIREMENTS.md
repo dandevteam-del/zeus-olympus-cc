@@ -20,8 +20,8 @@
 - [x] **CRM-03**: Lead detail view shows full contact info, activity history, notes
 - [x] **CRM-04**: Pipeline page shows real pipeline stages with drag-and-drop stage changes
 - [x] **CRM-05**: Pipeline deal cards show value, contact, stage, and are clickable
-- [ ] **CRM-06**: Campaigns page lists real campaigns with status, sent, open, reply stats
-- [ ] **CRM-07**: "New Campaign" creates a real campaign with email/SMS templates
+- [x] **CRM-06**: Campaigns page lists real campaigns with status, sent, open, reply stats
+- [x] **CRM-07**: "New Campaign" creates a real campaign with email/SMS templates
 - [ ] **CRM-08**: Campaign detail shows touchpoint timeline and per-lead engagement
 
 ### Workflows
@@ -164,8 +164,8 @@
 | CRM-03 | Phase 2 | Complete |
 | CRM-04 | Phase 2 | Complete |
 | CRM-05 | Phase 2 | Complete |
-| CRM-06 | Phase 2 | Pending |
-| CRM-07 | Phase 2 | Pending |
+| CRM-06 | Phase 2 | Complete |
+| CRM-07 | Phase 2 | Complete |
 | CRM-08 | Phase 2 | Pending |
 | WF-01 | Phase 3 | Pending |
 | WF-02 | Phase 3 | Pending |
