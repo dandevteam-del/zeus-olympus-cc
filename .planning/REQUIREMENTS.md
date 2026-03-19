@@ -6,17 +6,17 @@
 ## v1 Requirements
 
 ### Dashboard
-- [ ] **DASH-01**: Dashboard shows live Zeus engine status (provider, model, uptime, memory)
-- [ ] **DASH-02**: Dashboard shows Olympus hierarchy cards with real Zeus/Poseidon/Hades data
+- [x] **DASH-01**: Dashboard shows live Zeus engine status (provider, model, uptime, memory)
+- [x] **DASH-02**: Dashboard shows Olympus hierarchy cards with real Zeus/Poseidon/Hades data
 - [x] **DASH-03**: Dashboard shows recent activity feed from Zeus audit trail
 - [x] **DASH-04**: Quick action buttons work (Refresh Code Graph, Call Center link, etc.)
 - [x] **DASH-05**: Voice system card shows real call stats and working "Make Call" button
-- [ ] **DASH-06**: CRM overview tab shows real lead/pipeline/campaign data
+- [x] **DASH-06**: CRM overview tab shows real lead/pipeline/campaign data
 - [x] **DASH-07**: Queue card shows real job queue stats via SSE or polling
 
 ### CRM
-- [ ] **CRM-01**: Leads page lists real leads from Zeus CRM with search and filter
-- [ ] **CRM-02**: "Add Lead" form creates real lead in Zeus CRM
+- [x] **CRM-01**: Leads page lists real leads from Zeus CRM with search and filter
+- [x] **CRM-02**: "Add Lead" form creates real lead in Zeus CRM
 - [ ] **CRM-03**: Lead detail view shows full contact info, activity history, notes
 - [ ] **CRM-04**: Pipeline page shows real pipeline stages with drag-and-drop stage changes
 - [ ] **CRM-05**: Pipeline deal cards show value, contact, stage, and are clickable
@@ -152,15 +152,15 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DASH-01 | Phase 1 | Pending |
-| DASH-02 | Phase 1 | Pending |
+| DASH-01 | Phase 1 | Complete |
+| DASH-02 | Phase 1 | Complete |
 | DASH-03 | Phase 1 | Complete |
 | DASH-04 | Phase 1 | Complete |
 | DASH-05 | Phase 1 | Complete |
-| DASH-06 | Phase 1 | Pending |
+| DASH-06 | Phase 1 | Complete |
 | DASH-07 | Phase 1 | Complete |
-| CRM-01 | Phase 2 | Pending |
-| CRM-02 | Phase 2 | Pending |
+| CRM-01 | Phase 2 | Complete |
+| CRM-02 | Phase 2 | Complete |
 | CRM-03 | Phase 2 | Pending |
 | CRM-04 | Phase 2 | Pending |
 | CRM-05 | Phase 2 | Pending |
