@@ -43,7 +43,14 @@ Plans:
   3. Pipeline page renders real stages and dragging a deal card changes its stage in Zeus
   4. Campaigns page lists real campaigns with open/reply stats; creating a campaign with templates posts to Zeus
   5. Campaign detail shows the touchpoint timeline and per-lead engagement data
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Add Lead POST API + Add Lead modal in Leads.tsx
+- [ ] 02-02-PLAN.md — Lead detail page at /crm/leads/[id] + GET single lead API
+- [ ] 02-03-PLAN.md — Pipeline drag-and-drop + enriched deal cards
+- [ ] 02-04-PLAN.md — New Campaign POST API + New Campaign modal in Campaigns.tsx
+- [ ] 02-05-PLAN.md — Campaign detail page at /crm/campaigns/[id] with timeline
 
 ### Phase 3: Workflows
 **Goal**: Users can build, save, and deploy automation workflows using a visual node editor
@@ -124,7 +131,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Dashboard | 2/2 | Complete   | 2026-03-18 |
-| 2. CRM | TBD | Not started | - |
+| 2. CRM | 0/5 | Not started | - |
 | 3. Workflows | TBD | Not started | - |
 | 4. Platform | TBD | Not started | - |
 | 5. Calling, Skills, Playbooks | TBD | Not started | - |
