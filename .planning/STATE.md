@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-crm-02-PLAN.md
-last_updated: "2026-03-19T02:37:25.375Z"
+stopped_at: Completed 02-crm-03-PLAN.md
+last_updated: "2026-03-19T02:37:35.616Z"
 last_activity: 2026-03-18 — Roadmap created, 86 v1 requirements mapped across 8 phases
 progress:
   total_phases: 8
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
+  completed_plans: 6
   percent: 50
 ---
 
@@ -74,6 +74,8 @@ Recent decisions affecting current work:
 - [Phase 02-crm]: 503 returned (not 500) when VPS unreachable on POST leads — semantically correct for upstream unavailability
 - [Phase 02-crm]: Status code passthrough in lead detail API so 404s from Zeus propagate to frontend
 - [Phase 02-crm]: Name-only link in leads table (not full row) to preserve stage select dropdown
+- [Phase 02-crm]: Use native HTML5 drag-and-drop only — no external dnd library to avoid npm install
+- [Phase 02-crm]: Capture dragLeadId in local var before state clear to avoid stale closure in async handleDrop
 
 ### Pending Todos
 
@@ -86,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T02:37:15.401Z
-Stopped at: Completed 02-crm-02-PLAN.md
+Last session: 2026-03-19T02:37:35.614Z
+Stopped at: Completed 02-crm-03-PLAN.md
 Resume file: None
