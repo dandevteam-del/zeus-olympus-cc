@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 
 type KPIs = {
   linkedin_connections_weekly?: number; email_daily?: number; emails_daily?: number
@@ -35,13 +36,152 @@ const TYPE_LABELS: Record<string, string> = {
   all: 'All', monetization: 'Revenue', omnichannel: 'Omnichannel', drip: 'Drip', 'lead-gen': 'Lead Gen',
 }
 
+const ALL_CHANNELS = ['cold_email', 'sms', 'linkedin', 'apollo', 'referral', 'ringless_voicemail', 'google_ads_local']
+
 function fmtMoney(n: number) { return n >= 1000 ? `$${(n / 1000).toFixed(0)}K` : `$${n}` }
+
+type NewCampaignForm = {
+  name: string
+  type: string
+  target_audience: string
+  channels: string[]
+}
+
+function NewCampaignModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const [form, setForm] = useState<NewCampaignForm>({ name: '', type: 'monetization', target_audience: '', channels: [] })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  function toggleChannel(ch: string) {
+    setForm(f => ({
+      ...f,
+      channels: f.channels.includes(ch) ? f.channels.filter(c => c !== ch) : [...f.channels, ch],
+    }))
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!form.name.trim()) { setError('Campaign name is required'); return }
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch('/api/crm/campaigns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, status: 'active' }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        onSuccess()
+        onClose()
+      } else {
+        setError(data.error || 'Failed to create campaign')
+      }
+    } catch (e: any) {
+      setError(e.message || 'Network error')
+    }
+    setLoading(false)
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+      <div className="ob-glass rounded-2xl p-6 w-full max-w-md mx-4 border border-[#2a2a2a]">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-sm font-semibold text-[#e5e5e5]">New Campaign</h2>
+          <button onClick={onClose} className="text-[#555] hover:text-[#888] transition-colors text-lg leading-none">&times;</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs text-[#888] mb-1">Campaign Name *</label>
+            <input
+              type="text"
+              value={form.name}
+              onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+              placeholder="e.g. SaaS Direct Sales Q2"
+              className="w-full bg-[#111] border border-[#2a2a2a] rounded-lg px-3 py-2 text-sm text-[#e5e5e5] placeholder-[#555] focus:outline-none focus:border-[#444] transition-colors"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs text-[#888] mb-1">Type</label>
+            <select
+              value={form.type}
+              onChange={e => setForm(f => ({ ...f, type: e.target.value }))}
+              className="w-full bg-[#111] border border-[#2a2a2a] rounded-lg px-3 py-2 text-sm text-[#e5e5e5] focus:outline-none focus:border-[#444] transition-colors"
+            >
+              <option value="monetization">Monetization</option>
+              <option value="lead-gen">Lead Gen</option>
+              <option value="drip">Drip</option>
+              <option value="omnichannel">Omnichannel</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs text-[#888] mb-1">Target Audience</label>
+            <input
+              type="text"
+              value={form.target_audience}
+              onChange={e => setForm(f => ({ ...f, target_audience: e.target.value }))}
+              placeholder="e.g. SaaS companies 10-200 employees"
+              className="w-full bg-[#111] border border-[#2a2a2a] rounded-lg px-3 py-2 text-sm text-[#e5e5e5] placeholder-[#555] focus:outline-none focus:border-[#444] transition-colors"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs text-[#888] mb-2">Channels</label>
+            <div className="flex flex-wrap gap-2">
+              {ALL_CHANNELS.map(ch => {
+                const selected = form.channels.includes(ch)
+                return (
+                  <button
+                    key={ch}
+                    type="button"
+                    onClick={() => toggleChannel(ch)}
+                    className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer border transition-all ${
+                      selected
+                        ? 'ob-gradient-bg text-white border-transparent'
+                        : 'border-[#2a2a2a] text-[#888] hover:border-[#555]'
+                    }`}
+                  >
+                    {ch.replace(/_/g, ' ')}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {error && <p className="text-xs text-red-400">{error}</p>}
+
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex-1 px-4 py-2 ob-gradient-bg text-white text-xs font-medium rounded-lg hover:opacity-90 disabled:opacity-50 transition-colors"
+            >
+              {loading ? 'Creating...' : 'Create Campaign'}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 border border-[#2a2a2a] text-[#888] text-xs font-medium rounded-lg hover:border-[#444] transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
 
 export function Campaigns() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([])
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
   const [activeFilter, setActiveFilter] = useState('all')
+  const [showNewCampaignModal, setShowNewCampaignModal] = useState(false)
 
   const loadCampaigns = useCallback(async () => {
     setLoading(true)
@@ -73,6 +213,13 @@ export function Campaigns() {
 
   return (
     <div className="space-y-6">
+      {showNewCampaignModal && (
+        <NewCampaignModal
+          onClose={() => setShowNewCampaignModal(false)}
+          onSuccess={() => loadCampaigns()}
+        />
+      )}
+
       <div className="grid grid-cols-4 gap-3">
         {[
           { label: 'Total Campaigns', value: campaigns.length, color: 'text-[#e5e5e5]' },
@@ -99,10 +246,16 @@ export function Campaigns() {
             </button>
           ))}
         </div>
-        <button onClick={syncAll} disabled={syncing}
-          className="px-4 py-2 ob-gradient-bg text-white text-xs font-medium rounded-lg hover:opacity-90 disabled:opacity-50 transition-colors">
-          {syncing ? 'Syncing...' : 'Sync All Leads'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => setShowNewCampaignModal(true)}
+            className="px-4 py-2 ob-gradient-bg text-white text-xs font-medium rounded-lg hover:opacity-90 transition-colors">
+            + New Campaign
+          </button>
+          <button onClick={syncAll} disabled={syncing}
+            className="px-4 py-2 ob-gradient-bg text-white text-xs font-medium rounded-lg hover:opacity-90 disabled:opacity-50 transition-colors">
+            {syncing ? 'Syncing...' : 'Sync All Leads'}
+          </button>
+        </div>
       </div>
 
       {activeFilter === 'all' && monetizationCampaigns.length > 0 && (
@@ -152,7 +305,12 @@ function CampaignCard({ campaign: c }: { campaign: Campaign }) {
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-semibold text-[#e5e5e5] text-sm">{c.name}</h3>
+            <h3 className="font-semibold text-sm">
+              <Link href={`/crm/campaigns/${c.id}`}
+                className="text-[#e5e5e5] hover:text-blue-400 transition-colors">
+                {c.name}
+              </Link>
+            </h3>
             <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${typeColorClass}`}>{c.type || 'unknown'}</span>
             {c.status === 'active' && (
               <span className="flex items-center gap-1 text-xs text-green-400">
