@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
 
@@ -28,6 +28,22 @@ const STREAM_CAMPAIGNS = [
   { id: 'stream_agency_os', name: 'Agency OS — White-Label Zeus Platform', type: 'monetization', status: 'active', target_audience: 'Marketing & digital agencies', channels: ['cold_email', 'linkedin'], offer_price_min: 497, offer_price_max: 1497, monthly_target: 4985, kpis: { email_daily: 30, linkedin_connections_weekly: 50, calls_booked_weekly: 5, deals_monthly: 5 } },
   { id: 'stream_digital_products', name: 'Digital Products — AI Playbooks & Lead Magnets', type: 'lead-gen', status: 'active', target_audience: 'Business owners researching AI automation', channels: ['cold_email', 'apollo'], offer_price_min: 27, offer_price_max: 97, monthly_target: 6700, kpis: { email_daily: 100, deals_monthly: 100 } },
 ]
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const res = await fetch(`${ZEUS_URL}/api/crm/campaigns`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    })
+    const data = await res.json()
+    return NextResponse.json(data, { status: res.status })
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 503 })
+  }
+}
 
 export async function GET() {
   try {
