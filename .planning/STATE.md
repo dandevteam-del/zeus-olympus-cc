@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-crm-01-PLAN.md
-last_updated: "2026-03-19T02:36:52.473Z"
+stopped_at: Completed 02-crm-02-PLAN.md
+last_updated: "2026-03-19T02:37:25.375Z"
 last_activity: 2026-03-18 — Roadmap created, 86 v1 requirements mapped across 8 phases
 progress:
   total_phases: 8
   completed_phases: 1
   total_plans: 7
-  completed_plans: 4
+  completed_plans: 5
   percent: 50
 ---
 
@@ -53,6 +53,8 @@ Progress: [█████░░░░░] 50%
 | Phase 01-dashboard P01 | 84 | 3 tasks | 4 files |
 | Phase 01-dashboard P02 | 8 | 2 tasks | 1 files |
 | Phase 02-crm P01 | 8 | 2 tasks | 2 files |
+| Phase 02-crm P02 | 1 | 2 tasks | 3 files |
+| Phase 02-crm P03 | 6 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -70,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01-dashboard]: Poll /api/jobs and /api/audit via setInterval (not SSE) — SSE proxy cannot translate Zeus SSE format
 - [Phase 01-dashboard]: Activity Feed replaces Recent Logs — logs already have dedicated /logs page
 - [Phase 02-crm]: 503 returned (not 500) when VPS unreachable on POST leads — semantically correct for upstream unavailability
+- [Phase 02-crm]: Status code passthrough in lead detail API so 404s from Zeus propagate to frontend
+- [Phase 02-crm]: Name-only link in leads table (not full row) to preserve stage select dropdown
 
 ### Pending Todos
 
@@ -82,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T02:36:52.470Z
-Stopped at: Completed 02-crm-01-PLAN.md
+Last session: 2026-03-19T02:37:15.401Z
+Stopped at: Completed 02-crm-02-PLAN.md
 Resume file: None
