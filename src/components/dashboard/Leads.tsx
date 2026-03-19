@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 
 type Lead = {
   id: string; firstName: string; lastName?: string; email?: string; phone?: string
@@ -18,6 +19,113 @@ const STAGE_BADGE: Record<string, string> = {
   closed_lost: 'bg-red-900/40 text-red-400', dnc: 'bg-[#222] text-[#555]',
 }
 
+type AddLeadForm = {
+  firstName: string; lastName: string; email: string; phone: string
+  company: string; title: string; industry: string; source: string
+}
+
+const EMPTY_FORM: AddLeadForm = {
+  firstName: '', lastName: '', email: '', phone: '',
+  company: '', title: '', industry: '', source: 'manual',
+}
+
+function AddLeadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const [form, setForm] = useState<AddLeadForm>(EMPTY_FORM)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  function set(field: keyof AddLeadForm, value: string) {
+    setForm(f => ({ ...f, [field]: value }))
+  }
+
+  async function handleAddLead(e: React.FormEvent) {
+    e.preventDefault()
+    setLoading(true); setError(null)
+    try {
+      const res = await fetch('/api/crm/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, stage: 'new' }),
+      })
+      const data = await res.json()
+      if (data.success) { onSuccess(); onClose() }
+      else setError(data.error || 'Failed to create lead')
+    } catch (e: any) {
+      setError(e.message || 'Network error')
+    }
+    setLoading(false)
+  }
+
+  const inputCls = 'border border-[#1e1e1e] bg-[#111] rounded-lg px-3 py-2 text-sm text-[#e5e5e5] w-full focus:outline-none focus:ring-2 focus:ring-blue-500/30'
+
+  return (
+    <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center" onClick={onClose}>
+      <div className="ob-glass rounded-xl p-6 w-full max-w-lg mx-4" onClick={e => e.stopPropagation()}>
+        <h2 className="text-base font-semibold text-[#e5e5e5] mb-4">Add Lead</h2>
+        <form onSubmit={handleAddLead} className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">First Name *</label>
+              <input required type="text" value={form.firstName} onChange={e => set('firstName', e.target.value)} className={inputCls} />
+            </div>
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Last Name</label>
+              <input type="text" value={form.lastName} onChange={e => set('lastName', e.target.value)} className={inputCls} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Email</label>
+              <input type="email" value={form.email} onChange={e => set('email', e.target.value)} className={inputCls} />
+            </div>
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Phone</label>
+              <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)} className={inputCls} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Company</label>
+              <input type="text" value={form.company} onChange={e => set('company', e.target.value)} className={inputCls} />
+            </div>
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Job Title</label>
+              <input type="text" value={form.title} onChange={e => set('title', e.target.value)} className={inputCls} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Industry</label>
+              <input type="text" value={form.industry} onChange={e => set('industry', e.target.value)} className={inputCls} />
+            </div>
+            <div>
+              <label className="text-xs text-[#888] mb-1 block">Source</label>
+              <select value={form.source} onChange={e => set('source', e.target.value)} className={inputCls}>
+                <option value="manual">Manual</option>
+                <option value="apollo">Apollo</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="referral">Referral</option>
+                <option value="cold_email">Cold Email</option>
+              </select>
+            </div>
+          </div>
+          {error && <p className="text-xs text-red-400">Error: {error}</p>}
+          <div className="flex justify-end gap-2 pt-2">
+            <button type="button" onClick={onClose}
+              className="px-3 py-1.5 text-sm border border-[#2a2a2a] text-[#e5e5e5] rounded-lg hover:bg-[#1a1a1a]">
+              Cancel
+            </button>
+            <button type="submit" disabled={loading}
+              className="px-3 py-1.5 text-sm ob-gradient-bg text-white rounded-lg hover:opacity-90 disabled:opacity-50">
+              {loading ? 'Adding...' : 'Add Lead'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
 export function Leads() {
   const [leads, setLeads] = useState<Lead[]>([])
   const [pagination, setPagination] = useState<Pagination>({ page: 1, limit: 50, total: 0, pages: 0 })
@@ -29,6 +137,7 @@ export function Leads() {
   const [updatingId, setUpdatingId] = useState<string | null>(null)
   const [syncing, setSyncing] = useState(false)
   const [syncResult, setSyncResult] = useState<string | null>(null)
+  const [showAddModal, setShowAddModal] = useState(false)
 
   const fetchLeads = useCallback(async () => {
     setLoading(true)
@@ -72,6 +181,9 @@ export function Leads() {
 
   return (
     <div className="space-y-4">
+      {showAddModal && (
+        <AddLeadModal onClose={() => setShowAddModal(false)} onSuccess={() => fetchLeads()} />
+      )}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button onClick={syncLeads} disabled={syncing}
@@ -80,9 +192,15 @@ export function Leads() {
           </button>
           {syncResult && <span className="text-xs text-[#888]">{syncResult}</span>}
         </div>
-        <a href="/api/crm/export" className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#2a2a2a] text-[#e5e5e5] rounded-lg hover:bg-[#1a1a1a]" download>
-          Export CSV
-        </a>
+        <div className="flex items-center gap-2">
+          <button onClick={() => setShowAddModal(true)}
+            className="px-3 py-1.5 text-sm ob-gradient-bg text-white rounded-lg hover:opacity-90">
+            + Add Lead
+          </button>
+          <a href="/api/crm/export" className="flex items-center gap-1.5 px-3 py-1.5 text-sm border border-[#2a2a2a] text-[#e5e5e5] rounded-lg hover:bg-[#1a1a1a]" download>
+            Export CSV
+          </a>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-3 items-center">
@@ -130,7 +248,9 @@ export function Leads() {
               ) : leads.map(lead => (
                 <tr key={lead.id} className="hover:bg-[#1a1a1a]">
                   <td className="px-4 py-3">
-                    <div className="text-sm font-medium text-[#e5e5e5]">{lead.firstName} {lead.lastName || ''}</div>
+                    <Link href={`/crm/leads/${lead.id}`} className="text-sm font-medium text-[#e5e5e5] hover:text-blue-400 transition-colors">
+                      {lead.firstName} {lead.lastName || ''}
+                    </Link>
                     {lead.title && <div className="text-xs text-[#555]">{lead.title}</div>}
                   </td>
                   <td className="px-4 py-3">
