@@ -29,7 +29,7 @@
 - [ ] **WF-02**: Workflow editor: drag-and-drop nodes from palette onto canvas
 - [ ] **WF-03**: Workflow editor: connect nodes with edges, configure each node's settings
 - [ ] **WF-04**: Workflow save persists to storage (load on revisit)
-- [ ] **WF-05**: Workflow deploy sends to Zeus engine for execution
+- [x] **WF-05**: Workflow deploy sends to Zeus engine for execution
 - [ ] **WF-06**: Email nodes show HTML preview with rendered template
 - [ ] **WF-07**: Node validation checks all required fields before deploy
 - [ ] **WF-08**: Industry toggle changes templates across all nodes
@@ -171,7 +171,7 @@
 | WF-02 | Phase 3 | Pending |
 | WF-03 | Phase 3 | Pending |
 | WF-04 | Phase 3 | Pending |
-| WF-05 | Phase 3 | Pending |
+| WF-05 | Phase 3 | Complete |
 | WF-06 | Phase 3 | Pending |
 | WF-07 | Phase 3 | Pending |
 | WF-08 | Phase 3 | Pending |
