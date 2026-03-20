@@ -10,10 +10,10 @@
 - [x] **Phase 2: CRM** - Full lead, pipeline, and campaign management wired to Zeus data (completed 2026-03-19)
 - [x] **Phase 3: Workflows** - Visual node editor with save, load, deploy, and email preview (completed 2026-03-20)
 - [x] **Phase 4: Platform (App Builder)** - AI-generated sites with preview, deploy, and version history (completed 2026-03-20 — all 8 requirements pre-implemented)
-- [ ] **Phase 5: Calling, Skills, Playbooks** - Outbound calls, skill browser, and revenue playbook launcher
-- [ ] **Phase 6: Operations Visibility** - JARVIS vitals, Zeus/Olympus status, health dashboard
-- [ ] **Phase 7: Operations Management** - Jobs, logs, crons, and auto-debugger fully functional
-- [ ] **Phase 8: Intelligence and Utility** - Intelligence pages and all remaining utility pages
+- [x] **Phase 5: Calling, Skills, Playbooks** - Outbound calls, skill browser, and revenue playbook launcher (completed 2026-03-20)
+- [x] **Phase 6: Operations Visibility** - JARVIS vitals, Zeus/Olympus status, health dashboard (completed 2026-03-20)
+- [x] **Phase 7: Operations Management** - Jobs, logs, crons, and auto-debugger fully functional (completed 2026-03-20)
+- [x] **Phase 8: Intelligence and Utility** - Intelligence pages and all remaining utility pages (completed 2026-03-20)
 
 ## Phase Details
 
@@ -151,7 +151,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. CRM | 5/5 | Complete | 2026-03-19 |
 | 3. Workflows | 2/2 | Complete   | 2026-03-20 |
 | 4. Platform | 0/0 | Complete (pre-built) | 2026-03-20 |
-| 5. Calling, Skills, Playbooks | 0/1 | In Progress | - |
-| 6. Operations Visibility | 0/1 | In Progress | - |
-| 7. Operations Management | 0/2 | In Progress | - |
-| 8. Intelligence and Utility | 0/1 | In Progress | - |
+| 5. Calling, Skills, Playbooks | 1/1 | Complete | 2026-03-20 |
+| 6. Operations Visibility | 1/1 | Complete | 2026-03-20 |
+| 7. Operations Management | 2/2 | Complete | 2026-03-20 |
+| 8. Intelligence and Utility | 1/1 | Complete | 2026-03-20 |
