@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 03-workflows-01-PLAN.md
-last_updated: "2026-03-20T15:42:50.979Z"
+stopped_at: Completed 03-workflows-02-PLAN.md
+last_updated: "2026-03-20T15:49:50.981Z"
 last_activity: 2026-03-18 — Roadmap created, 86 v1 requirements mapped across 8 phases
 progress:
   total_phases: 8
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
   percent: 50
 ---
 
@@ -57,6 +57,7 @@ Progress: [█████░░░░░] 50%
 | Phase 02-crm P03 | 6 | 1 tasks | 1 files |
 | Phase 02-crm P04 | 150 | 2 tasks | 2 files |
 | Phase 03-workflows P01 | 8 | 2 tasks | 2 files |
+| Phase 03-workflows P02 | 5 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,7 @@ Recent decisions affecting current work:
 - [Phase 02-crm]: NewCampaignModal defined inline in Campaigns.tsx — consistent with existing file structure
 - [Phase 02-crm]: Campaign name wrapped in Link (not full card) — preserves card click areas for future use
 - [Phase 03-workflows]: Workflow POST handler reads already-saved local file — deploy is decoupled from save; workflow.id from Workflow type used in canvas, no extra prop needed
+- [Phase 03-workflows]: INDUSTRY_TEMPLATES keyed by actual workflowTypes.ts industry IDs (roofing, hvac, dental, etc.) — plan context listed wrong industry names
 
 ### Pending Todos
 
@@ -93,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T15:42:50.977Z
-Stopped at: Completed 03-workflows-01-PLAN.md
+Last session: 2026-03-20T15:49:50.979Z
+Stopped at: Completed 03-workflows-02-PLAN.md
 Resume file: None

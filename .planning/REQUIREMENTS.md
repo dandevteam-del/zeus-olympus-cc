@@ -32,7 +32,7 @@
 - [x] **WF-05**: Workflow deploy sends to Zeus engine for execution
 - [ ] **WF-06**: Email nodes show HTML preview with rendered template
 - [ ] **WF-07**: Node validation checks all required fields before deploy
-- [ ] **WF-08**: Industry toggle changes templates across all nodes
+- [x] **WF-08**: Industry toggle changes templates across all nodes
 
 ### Platform (App Builder)
 - [ ] **PLAT-01**: Template gallery shows 8+ starter templates
@@ -174,7 +174,7 @@
 | WF-05 | Phase 3 | Complete |
 | WF-06 | Phase 3 | Pending |
 | WF-07 | Phase 3 | Pending |
-| WF-08 | Phase 3 | Pending |
+| WF-08 | Phase 3 | Complete |
 | PLAT-01 | Phase 4 | Pending |
 | PLAT-02 | Phase 4 | Pending |
 | PLAT-03 | Phase 4 | Pending |
