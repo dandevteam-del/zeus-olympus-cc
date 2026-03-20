@@ -30,8 +30,8 @@
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Fix API routes: jobs queue shape, audit activity feed, voice call history, code-graph POST
-- [ ] 01-02-PLAN.md — Wire dashboard page: replace SSE with polling, add activity feed UI, fix queue/jobs/voice stats
+- [x] 01-01-PLAN.md — Fix API routes: jobs queue shape, audit activity feed, voice call history, code-graph POST
+- [x] 01-02-PLAN.md — Wire dashboard page: replace SSE with polling, add activity feed UI, fix queue/jobs/voice stats
 
 ### Phase 2: CRM
 **Goal**: Users can manage leads, pipeline, and campaigns entirely through the dashboard with real Zeus data
@@ -46,11 +46,11 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Add Lead POST API + Add Lead modal in Leads.tsx
-- [ ] 02-02-PLAN.md — Lead detail page at /crm/leads/[id] + GET single lead API
-- [ ] 02-03-PLAN.md — Pipeline drag-and-drop + enriched deal cards
+- [x] 02-01-PLAN.md — Add Lead POST API + Add Lead modal in Leads.tsx
+- [x] 02-02-PLAN.md — Lead detail page at /crm/leads/[id] + GET single lead API
+- [x] 02-03-PLAN.md — Pipeline drag-and-drop + enriched deal cards
 - [x] 02-04-PLAN.md — New Campaign POST API + New Campaign modal in Campaigns.tsx
-- [ ] 02-05-PLAN.md — Campaign detail page at /crm/campaigns/[id] with timeline
+- [x] 02-05-PLAN.md — Campaign detail page at /crm/campaigns/[id] with timeline
 
 ### Phase 3: Workflows
 **Goal**: Users can build, save, and deploy automation workflows using a visual node editor
@@ -65,8 +65,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Deploy workflow to Zeus VPS (WF-05)
-- [ ] 03-02-PLAN.md — Industry toggle cascades templates to all nodes (WF-08)
+- [x] 03-01-PLAN.md — Deploy workflow to Zeus VPS (WF-05)
+- [x] 03-02-PLAN.md — Industry toggle cascades templates to all nodes (WF-08)
 
 ### Phase 4: Platform (App Builder)
 **Goal**: Users can generate, preview, and deploy real websites from natural language prompts
@@ -93,7 +93,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 05-01-PLAN.md — Playbook launch API proxy + stats wiring (PB-05, PB-06)
+- [x] 05-01-PLAN.md — Playbook launch API proxy + stats wiring (PB-05, PB-06)
 
 ### Phase 6: Operations Visibility
 **Goal**: Users can observe the live state of all Zeus OS components (JARVIS, Olympus, Health) in real time
@@ -108,7 +108,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 06-01-PLAN.md — Enhance health page with provider health, gauges, reset circuits (HLT-01-04)
+- [x] 06-01-PLAN.md — Enhance health page with provider health, gauges, reset circuits (HLT-01-04)
 
 ### Phase 7: Operations Management
 **Goal**: Users can inspect, control, and repair Zeus OS operations — jobs, logs, crons, and the auto-debugger
@@ -122,8 +122,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 07-01-PLAN.md — Enhance jobs page with filter, retry, clear, detail (JOB-01-04)
-- [ ] 07-02-PLAN.md — Create auto-debugger API routes (DBG-01-04)
+- [x] 07-01-PLAN.md — Enhance jobs page with filter, retry, clear, detail (JOB-01-04)
+- [x] 07-02-PLAN.md — Create auto-debugger API routes (DBG-01-04)
 
 ### Phase 8: Intelligence and Utility
 **Goal**: Users can access intelligence dashboards and all utility tools with real data from Zeus
@@ -138,7 +138,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 08-01-PLAN.md — Create 7 missing API proxy routes for intelligence/billing/outreach/video pages
+- [x] 08-01-PLAN.md — Create 7 missing API proxy routes for intelligence/billing/outreach/video pages
 
 ## Progress
 
