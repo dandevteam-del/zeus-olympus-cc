@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
 const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
@@ -64,5 +64,34 @@ export async function GET() {
     return NextResponse.json({ ...counts, jobs: jobArray })
   } catch {
     return NextResponse.json(EMPTY, { status: 200 })
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { action, jobId } = body
+
+    if (action === 'retry' && jobId) {
+      const res = await fetch(`${ZEUS}/api/jobs/${encodeURIComponent(jobId)}/retry`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = await res.json()
+      return NextResponse.json(data, { status: res.status })
+    }
+
+    if (action === 'clear') {
+      const res = await fetch(`${ZEUS}/api/jobs/clear`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = await res.json()
+      return NextResponse.json(data, { status: res.status })
+    }
+
+    return NextResponse.json({ success: false, error: 'Unknown action' }, { status: 400 })
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 503 })
   }
 }
