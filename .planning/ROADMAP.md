@@ -62,7 +62,11 @@ Plans:
   3. Saving a workflow persists it so it loads correctly on the next visit
   4. Deploying a workflow sends it to Zeus and Zeus confirms receipt
   5. Email nodes render a live HTML preview; the industry toggle updates templates across all nodes
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Deploy workflow to Zeus VPS (WF-05)
+- [ ] 03-02-PLAN.md — Industry toggle cascades templates to all nodes (WF-08)
 
 ### Phase 4: Platform (App Builder)
 **Goal**: Users can generate, preview, and deploy real websites from natural language prompts
