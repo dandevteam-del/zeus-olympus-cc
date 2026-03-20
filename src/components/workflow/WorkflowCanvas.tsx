@@ -86,6 +86,7 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
     industry: workflow.industry || '',
   })
   const [isDirty, setIsDirty] = useState(false)
+  const [deployMsg, setDeployMsg] = useState<string | null>(null)
 
   // Undo/redo
   const [history, setHistory] = useState<HistoryEntry[]>([])
@@ -216,19 +217,45 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
     setSelectedNode(null)
   }, [buildCurrentWorkflow])
 
-  const handleDeploy = useCallback(() => {
+  const handleDeploy = useCallback(async () => {
     const current = buildCurrentWorkflow()
     const errors = validateWorkflow(current)
     setValidationErrors(errors.length)
     if (errors.length > 0) {
       setShowValidator(true)
       setSelectedNode(null)
-    } else {
-      // All valid — publish
-      const deployed = { ...current, status: 'active' as const }
-      onSave(deployed)
-      setWorkflowMeta(m => ({ ...m, status: 'active' }))
-      setIsDirty(false)
+      return
+    }
+
+    // Save with active status first
+    const deployed = { ...current, status: 'active' as const }
+    onSave(deployed)
+    setWorkflowMeta(m => ({ ...m, status: 'active' }))
+    setIsDirty(false)
+
+    // POST to Zeus via deploy API
+    const workflowId = current.id
+    try {
+      const res = await fetch(`/api/workflows/${workflowId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      })
+      const data = await res.json()
+
+      let msg: string
+      if (data.deployed === true) {
+        msg = 'Deployed to Zeus'
+      } else if (data.success) {
+        msg = 'Saved (Zeus offline — will sync later)'
+      } else {
+        msg = 'Saved locally'
+      }
+
+      setDeployMsg(msg)
+      setTimeout(() => setDeployMsg(null), 3000)
+    } catch {
+      setDeployMsg('Saved locally')
+      setTimeout(() => setDeployMsg(null), 3000)
     }
   }, [buildCurrentWorkflow, onSave])
 
@@ -286,7 +313,7 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
   const { fitView } = useReactFlow()
 
   return (
-    <div className="flex flex-col h-full bg-[#0a0a0a]">
+    <div className="relative flex flex-col h-full bg-[#0a0a0a]">
       <WorkflowToolbar
         workflow={{ ...workflow, ...workflowMeta } as Workflow}
         onNameChange={(name) => setWorkflowMeta(m => ({ ...m, name }))}
@@ -308,6 +335,13 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
         onDeploy={handleDeploy}
         validationErrors={validationErrors}
       />
+
+      {/* Deploy status toast */}
+      {deployMsg && (
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#111] border border-[#2a2a2a] rounded-lg text-sm text-[#e5e5e5] shadow-lg pointer-events-none animate-fade-in">
+          {deployMsg}
+        </div>
+      )}
 
       <div className="flex flex-1 overflow-hidden">
         {/* Left: Node Palette */}
