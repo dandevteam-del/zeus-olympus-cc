@@ -25,6 +25,96 @@ import { WorkflowToolbar } from './WorkflowToolbar'
 import { type Workflow, getNodeDefinition } from './workflowTypes'
 import { WorkflowValidator, validateWorkflow } from './WorkflowValidator'
 
+// Industry-specific default templates for email, SMS, and AI nodes.
+// Used to cascade template changes when the industry selector changes.
+// User-customized templates are detected by comparing against these defaults —
+// if a node's content still matches the previous industry's default it is updated.
+const INDUSTRY_TEMPLATES: Record<string, {
+  email_subject: string
+  email_body: string
+  sms_message: string
+  ai_prompt_context: string
+}> = {
+  roofing: {
+    email_subject: 'Protect Your Roof Before It\'s Too Late',
+    email_body: 'Hi {{first_name}},\n\nStorm season is here and homes in your area have seen significant damage. Our roofing team can offer a free inspection and same-week repairs.\n\nWould you like to schedule a quick assessment?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, roof issues getting worse? We help homeowners in your area with fast, affordable repairs. Free inspection this week — interested?',
+    ai_prompt_context: 'roofing company outreach, storm damage, free inspection, fast repairs',
+  },
+  hvac: {
+    email_subject: 'Is Your HVAC Ready for the Season?',
+    email_body: 'Hi {{first_name}},\n\nWith peak season approaching, the last thing you want is an HVAC breakdown. {{company}} offers fast tune-ups and emergency service so you\'re never left in the heat or cold.\n\nCan I schedule a maintenance check for you?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, is your HVAC ready for the season? We offer same-day tune-ups and emergency service. Want to lock in a slot this week?',
+    ai_prompt_context: 'HVAC company outreach, seasonal maintenance, emergency service, tune-up',
+  },
+  dental: {
+    email_subject: 'Your Smile Deserves the Best Care',
+    email_body: 'Hi {{first_name}},\n\nAt {{company}} we make quality dental care simple and stress-free. Whether it\'s a routine cleaning or cosmetic work, our team is ready to help.\n\nAre you due for a check-up? We have openings this week.\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, it\'s been a while! {{company}} has openings this week for cleanings & check-ups. Want to grab a slot?',
+    ai_prompt_context: 'dental practice outreach, routine cleaning, cosmetic dentistry, appointments',
+  },
+  insurance: {
+    email_subject: 'Are You Overpaying for Insurance?',
+    email_body: 'Hi {{first_name}},\n\nMost people overpay for coverage they don\'t need. Our team at {{company}} can review your current policy in 10 minutes and find you a better rate.\n\nWould you be open to a quick no-obligation review?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, quick question — when did you last shop your insurance rates? We help people like you save an average of $600/yr. Worth a 10-min chat?',
+    ai_prompt_context: 'insurance agency outreach, policy review, rate comparison, savings',
+  },
+  'real-estate': {
+    email_subject: 'Homes in Your Area Are Selling Fast',
+    email_body: 'Hi {{first_name}},\n\nThe market in your neighborhood is moving quickly. If you\'ve been thinking about selling or buying, now might be the best time.\n\nI\'d love to share a free market analysis for your area. Interested?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, homes near you are selling in under 2 weeks. Thinking about making a move? Happy to send a free market report — want one?',
+    ai_prompt_context: 'real estate agent outreach, market analysis, buying selling, local market',
+  },
+  legal: {
+    email_subject: 'Get the Legal Protection You Deserve',
+    email_body: 'Hi {{first_name}},\n\nDealing with a legal issue alone can be costly. Our team at {{company}} specializes in getting clients the best outcomes — fast and affordably.\n\nCan I offer a free 15-minute consultation to understand your situation?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, legal matters can get complicated fast. {{company}} offers free consultations. Would a 15-min call help you understand your options?',
+    ai_prompt_context: 'law firm outreach, free consultation, legal representation, affordable',
+  },
+  plumbing: {
+    email_subject: 'Fast Plumbing Fixes — No Waiting Around',
+    email_body: 'Hi {{first_name}},\n\nPlumbing problems don\'t wait. {{company}} offers same-day service for leaks, clogs, and emergencies — with upfront pricing and no surprises.\n\nDo you have any plumbing issues you\'ve been putting off?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, dealing with a plumbing issue? {{company}} does same-day repairs with upfront pricing. Can we help?',
+    ai_prompt_context: 'plumbing company outreach, same-day service, leaks, emergency repairs',
+  },
+  'auto-body': {
+    email_subject: 'Get Your Vehicle Looking Brand New Again',
+    email_body: 'Hi {{first_name}},\n\nDents, scratches, and paint chips can hurt your vehicle\'s value. At {{company}} we provide fast, quality auto body repairs that restore your car to showroom condition.\n\nInterested in a free estimate?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, have any dents or scratches you want gone? {{company}} offers free estimates and fast turnaround. Interested?',
+    ai_prompt_context: 'auto body shop outreach, free estimate, dent repair, paint correction',
+  },
+  barbershops: {
+    email_subject: 'Your Next Cut Is Waiting — Book Now',
+    email_body: 'Hi {{first_name}},\n\nFresh cuts shouldn\'t be hard to get. {{company}} has open appointments this week and we make booking easy.\n\nReady to lock in your slot?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hey {{first_name}}! {{company}} has open slots this week. Book your cut before they fill up — reply YES to reserve your spot.',
+    ai_prompt_context: 'barbershop outreach, booking appointments, haircut, local shop',
+  },
+  restaurants: {
+    email_subject: 'A Table Is Waiting for You',
+    email_body: 'Hi {{first_name}},\n\nWe\'d love to see you at {{company}} again. We have new menu items and prime reservation slots available this week.\n\nShall I hold a table for you?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hey {{first_name}}, miss you at {{company}}! New dishes on the menu this week. Want us to hold a table?',
+    ai_prompt_context: 'restaurant outreach, reservations, new menu, dining experience',
+  },
+  'med-spas': {
+    email_subject: 'Look and Feel Your Best — Exclusive Offer Inside',
+    email_body: 'Hi {{first_name}},\n\nThere\'s no better time to invest in yourself. {{company}} is offering exclusive pricing on our most popular treatments this month.\n\nWould you like to book a complimentary consultation?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, {{company}} has exclusive treatment pricing this month. Interested in a free consult to find the best options for you?',
+    ai_prompt_context: 'med spa outreach, cosmetic treatments, botox filler, free consultation',
+  },
+  contractors: {
+    email_subject: 'Quality Construction — On Time and On Budget',
+    email_body: 'Hi {{first_name}},\n\nEvery project at {{company}} is backed by a workmanship guarantee. From renovations to new builds, we deliver on time and on budget.\n\nCan I provide a free project estimate?\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, have a construction or renovation project coming up? {{company}} offers free estimates with a workmanship guarantee. Interested?',
+    ai_prompt_context: 'contractor outreach, renovation construction, free estimate, workmanship guarantee',
+  },
+  dispensary: {
+    email_subject: 'Your Wellness Journey Starts Here',
+    email_body: 'Hi {{first_name}},\n\n{{company}} is here to support your wellness with quality products and knowledgeable staff. Whether you\'re new or a regular, we have something special for you.\n\nFirst-time customer discount available — stop by or shop online.\n\nBest,\n{{sender_name}}',
+    sms_message: 'Hi {{first_name}}, {{company}} has new products in stock + a first-time customer discount. Come check us out or shop online!',
+    ai_prompt_context: 'dispensary outreach, wellness products, first-time discount, quality cannabis',
+  },
+}
+
 const nodeTypes = {
   zeus: WorkflowNodeRenderer,
 }
@@ -196,6 +286,57 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
     version: workflow.version + 1,
   }), [workflow, nodes, edges, workflowMeta])
 
+  // Cascades industry template changes to all relevant nodes.
+  // Only auto-generated templates are updated — user-customized content is preserved.
+  // Detection: if a node's content still matches the previous industry's default,
+  // it is considered auto-generated and will be updated.
+  const handleIndustryChange = useCallback((newIndustry: string) => {
+    const prevIndustry = workflowMeta.industry
+    const oldTemplates = prevIndustry ? INDUSTRY_TEMPLATES[prevIndustry] : null
+    const newTemplates = newIndustry ? INDUSTRY_TEMPLATES[newIndustry] : null
+
+    setNodes((nds) => nds.map((node) => {
+      const nodeType: string = node.data?.nodeType
+      const config = { ...(node.data?.config || {}) }
+      let updated = false
+
+      if (nodeType === 'send_email' && newTemplates) {
+        // Update subject if it matches old default (or is empty / no old default)
+        const subjectIsDefault = !oldTemplates || config.subject === oldTemplates.email_subject || !config.subject
+        if (subjectIsDefault) {
+          config.subject = newTemplates.email_subject
+          updated = true
+        }
+        // Update body if it matches old default (or is empty / no old default)
+        const bodyIsDefault = !oldTemplates || config.body === oldTemplates.email_body || !config.body
+        if (bodyIsDefault) {
+          config.body = newTemplates.email_body
+          updated = true
+        }
+      } else if (nodeType === 'send_sms' && newTemplates) {
+        const msgIsDefault = !oldTemplates || config.message === oldTemplates.sms_message || !config.message
+        if (msgIsDefault) {
+          config.message = newTemplates.sms_message
+          updated = true
+        }
+      } else if ((nodeType === 'ai_generate_email' || nodeType === 'ai_generate_sms') && newTemplates) {
+        // Update prompt if it contains the old ai_prompt_context or is empty / no old default
+        const promptIsDefault = !oldTemplates
+          || !config.prompt
+          || (oldTemplates && config.prompt?.includes(oldTemplates.ai_prompt_context))
+        if (promptIsDefault) {
+          config.prompt = newTemplates.ai_prompt_context
+          updated = true
+        }
+      }
+
+      if (!updated) return node
+      return { ...node, data: { ...node.data, config } }
+    }))
+
+    setWorkflowMeta(m => ({ ...m, industry: newIndustry }))
+  }, [workflowMeta.industry, setNodes])
+
   const handleSave = useCallback(() => {
     const updated = buildCurrentWorkflow()
     onSave(updated)
@@ -330,7 +471,7 @@ export function WorkflowCanvas({ workflow, onSave, saving, onSaveAs }: WorkflowC
         isDirty={isDirty}
         saving={saving}
         showPalette={showPalette}
-        onIndustryChange={(industry) => setWorkflowMeta(m => ({ ...m, industry }))}
+        onIndustryChange={handleIndustryChange}
         onValidate={handleValidate}
         onDeploy={handleDeploy}
         validationErrors={validationErrors}
