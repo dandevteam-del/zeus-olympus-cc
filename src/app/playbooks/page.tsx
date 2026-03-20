@@ -740,7 +740,7 @@ function LaunchWizard({ pb, onBack }: { pb: Playbook; onBack: () => void }) {
   async function handleLaunch() {
     setLaunching(true)
     try {
-      await fetch(`/api/${pb.id}/launch`, {
+      await fetch(`/api/playbooks/${pb.id}/launch`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ source, industry, revenueGoal, dealValue, startDate }),
