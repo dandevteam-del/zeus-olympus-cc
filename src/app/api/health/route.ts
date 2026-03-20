@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
 export const maxDuration = 5
@@ -41,5 +41,22 @@ export async function GET() {
       error: e.message,
       timestamp: new Date().toISOString(),
     })
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    if (body?.action === 'reset-circuits') {
+      const res = await fetch(`${ZEUS_URL}/api/health/reset-circuits`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = await res.json().catch(() => ({}))
+      return NextResponse.json({ success: true, message: 'Circuits reset', ...data })
+    }
+    return NextResponse.json({ success: false, error: 'Unknown action' }, { status: 400 })
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 503 })
   }
 }
