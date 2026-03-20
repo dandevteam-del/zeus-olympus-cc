@@ -90,7 +90,10 @@ Plans:
   3. Skills page lists all 739 skills with search and category filter; clicking a skill shows its SKILL.md content
   4. Test Skill button executes the skill via Zeus and displays the real result; uploading a new skill creates SKILL.md and run.js
   5. Playbook grid shows all 5 playbooks with live campaign stats; the launch wizard collects config and POSTs to Zeus; active campaigns show progress and engagement per lead
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 05-01-PLAN.md — Playbook launch API proxy + stats wiring (PB-05, PB-06)
 
 ### Phase 6: Operations Visibility
 **Goal**: Users can observe the live state of all Zeus OS components (JARVIS, Olympus, Health) in real time
@@ -102,7 +105,10 @@ Plans:
   3. Zeus/Olympus page shows real status cards for Zeus, Poseidon, and Hades including all 15 LLM provider health indicators
   4. Health dashboard shows green/yellow/red status for each subsystem; Reset Circuits button calls the Zeus API and confirms
   5. Memory/CPU/disk gauges on the Health page reflect real VPS metrics
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — Enhance health page with provider health, gauges, reset circuits (HLT-01-04)
 
 ### Phase 7: Operations Management
 **Goal**: Users can inspect, control, and repair Zeus OS operations — jobs, logs, crons, and the auto-debugger
@@ -113,7 +119,11 @@ Plans:
   2. Log viewer streams real-time logs with auto-scroll; filter by level and search by text both narrow the visible entries
   3. Cron list shows all 29 crons with schedule, last run, next run; enable/disable toggles work; Run Now triggers immediate execution
   4. Auto-debugger shows running/stopped status from the live API; Trigger Sweep posts to Zeus; fix history and nightly digests display correctly
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 07-01-PLAN.md — Enhance jobs page with filter, retry, clear, detail (JOB-01-04)
+- [ ] 07-02-PLAN.md — Create auto-debugger API routes (DBG-01-04)
 
 ### Phase 8: Intelligence and Utility
 **Goal**: Users can access intelligence dashboards and all utility tools with real data from Zeus
@@ -125,7 +135,10 @@ Plans:
   3. Connectors page shows real integration auth state; template editor loads, edits, saves, and previews email templates
   4. Admin page shows feature flags with working toggles; code graph renders interactive force graph; skill tree renders dependency visualization
   5. Exodus migration wizard connects to real platform APIs; scans page loads and displays archived scan HTML files; client dashboard renders the client-facing portal
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 08-01-PLAN.md — Create 7 missing API proxy routes for intelligence/billing/outreach/video pages
 
 ## Progress
 
@@ -138,7 +151,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. CRM | 5/5 | Complete | 2026-03-19 |
 | 3. Workflows | 2/2 | Complete   | 2026-03-20 |
 | 4. Platform | 0/0 | Complete (pre-built) | 2026-03-20 |
-| 5. Calling, Skills, Playbooks | TBD | Not started | - |
-| 6. Operations Visibility | TBD | Not started | - |
-| 7. Operations Management | TBD | Not started | - |
-| 8. Intelligence and Utility | TBD | Not started | - |
+| 5. Calling, Skills, Playbooks | 0/1 | In Progress | - |
+| 6. Operations Visibility | 0/1 | In Progress | - |
+| 7. Operations Management | 0/2 | In Progress | - |
+| 8. Intelligence and Utility | 0/1 | In Progress | - |
