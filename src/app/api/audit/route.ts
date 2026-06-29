@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
-const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
+const ZEUS = process.env.ZEUS_URL || 'http://5.78.121.13:3000'
 
 export async function GET() {
   try {

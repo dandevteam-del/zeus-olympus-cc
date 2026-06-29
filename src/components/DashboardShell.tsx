@@ -8,6 +8,7 @@ const signOut = (_opts?: any) => { window.location.href = '/login' }
 
 const nav = [
   { href: '/dashboard', label: 'Dashboard', icon: '\u2B21' },
+  { href: '/scoreboard', label: 'Scoreboard', icon: '\uD83D\uDCCA' },
   { href: '/platform', label: 'App Builder', icon: '\uD83D\uDE80' },
   { href: '/crm', label: 'CRM', icon: '\u25C8' },
   { href: '/zeus', label: 'Olympus / Zeus', icon: '\u26A1' },
@@ -27,6 +28,7 @@ const nav = [
   { href: '/economic-hitman', label: 'Economic Hitman', icon: '\uD83D\uDC80' },
   { href: '/acquisition', label: 'Acquisition', icon: '\uD83C\uDFE6' },
   { href: '/benchmarks', label: 'Benchmarks', icon: '\uD83D\uDCCA' },
+  { href: '/trading-floor', label: 'Trading Floor', icon: '\u25C9' },
   { href: '/connectors', label: 'Connectors', icon: '\uD83D\uDD0C' },
   { href: '/templates', label: 'Templates', icon: '\uD83D\uDCC4' },
   { href: '/scans', label: 'Scans', icon: '\uD83D\uDD0D' },

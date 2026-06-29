@@ -7,7 +7,7 @@ const nextConfig = {
   // Proxy ALL API calls to the live Zeus VPS engine
   // This makes every page talk to real data instead of empty local DB
   async rewrites() {
-    const ZEUS_VPS = process.env.ZEUS_API_URL || 'https://178-156-254-59.sslip.io';
+    const ZEUS_VPS = process.env.ZEUS_API_URL || 'https://5-78-121-13.sslip.io';
     return [
       // Zeus engine APIs — CRM, playbooks, skills, health, etc.
       { source: '/api/zeus/:path*', destination: `${ZEUS_VPS}/api/:path*` },

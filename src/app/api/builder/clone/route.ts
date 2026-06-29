@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { requireSession } from '@/lib/auth'
 
 export const maxDuration = 60
 
@@ -43,23 +44,40 @@ const ALLOWED_PROTOCOLS = ['http:', 'https:']
 
 // ── URL Validation ───────────────────────────────────────────────────────────
 
+function isPrivateHost(hostname: string): boolean {
+  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '') // strip IPv6 brackets
+  if (
+    h === 'localhost' ||
+    h === '0.0.0.0' ||
+    h.endsWith('.local') ||
+    h.endsWith('.internal') ||
+    h === '::1' ||
+    h === '::' ||
+    h.startsWith('fc') || h.startsWith('fd') || // IPv6 unique-local
+    h.startsWith('fe80') // IPv6 link-local
+  ) {
+    return true
+  }
+  // IPv4 dotted-quad checks (incl. cloud metadata + full private ranges)
+  const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/)
+  if (m) {
+    const [a, b] = [Number(m[1]), Number(m[2])]
+    if (a === 127) return true                        // loopback
+    if (a === 10) return true                          // 10.0.0.0/8
+    if (a === 192 && b === 168) return true            // 192.168.0.0/16
+    if (a === 172 && b >= 16 && b <= 31) return true   // 172.16.0.0/12
+    if (a === 169 && b === 254) return true            // link-local + 169.254.169.254 metadata
+    if (a === 0) return true                           // 0.0.0.0/8
+    if (a >= 224) return true                          // multicast/reserved
+  }
+  return false
+}
+
 function validateUrl(raw: string): URL | null {
   try {
     const url = new URL(raw)
     if (!ALLOWED_PROTOCOLS.includes(url.protocol)) return null
-    // Block local/private IPs
-    const hostname = url.hostname.toLowerCase()
-    if (
-      hostname === 'localhost' ||
-      hostname === '127.0.0.1' ||
-      hostname === '0.0.0.0' ||
-      hostname.startsWith('192.168.') ||
-      hostname.startsWith('10.') ||
-      hostname.startsWith('172.') ||
-      hostname.endsWith('.local')
-    ) {
-      return null
-    }
+    if (isPrivateHost(url.hostname)) return null
     return url
   } catch {
     return null
@@ -139,21 +157,39 @@ function localPath(url: string, type: AssetEntry['type']): string {
 // ── Fetch with timeout ───────────────────────────────────────────────────────
 
 async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Response> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': '*/*',
-      },
-      redirect: 'follow',
-    })
-    return res
-  } finally {
-    clearTimeout(timer)
+  // SSRF guard: validate the target, follow redirects manually, and re-validate
+  // every hop so a public URL cannot redirect into private/metadata space.
+  const MAX_REDIRECTS = 5
+  let current = url
+  const deadline = Date.now() + timeoutMs
+
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (!validateUrl(current)) {
+      throw new Error('Blocked URL (private/loopback/metadata address)')
+    }
+    const controller = new AbortController()
+    const remaining = Math.max(1, deadline - Date.now())
+    const timer = setTimeout(() => controller.abort(), remaining)
+    try {
+      const res = await fetch(current, {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': '*/*',
+        },
+        redirect: 'manual',
+      })
+      if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+        const next = new URL(res.headers.get('location')!, current).href
+        current = next
+        continue
+      }
+      return res
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  throw new Error('Too many redirects')
 }
 
 // ── Extract asset URLs from HTML ─────────────────────────────────────────────
@@ -307,6 +343,8 @@ function extractCssUrls(cssText: string, cssBaseUrl: string): Map<string, { reso
 // ── Route Handler ────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
+  const auth = await requireSession()
+  if (auth instanceof NextResponse) return auth
   const startTime = Date.now()
 
   try {

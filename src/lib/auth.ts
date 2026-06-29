@@ -1,4 +1,6 @@
 import type { NextAuthOptions } from 'next-auth'
+import { getServerSession } from 'next-auth'
+import { NextResponse } from 'next/server'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcrypt'
 import { prisma } from '@/lib/prisma'
@@ -49,4 +51,45 @@ export const authOptions: NextAuthOptions = {
 
 export function requireAdmin(role: unknown) {
   return role === 'ADMIN'
+}
+
+export interface SessionUser {
+  id: string
+  email: string
+  role: string
+}
+
+/**
+ * Server-side auth guard for API routes.
+ * Returns the authenticated user, or a NextResponse (401/403) to return early.
+ *
+ * Usage at the top of a route handler:
+ *   const auth = await requireSession()
+ *   if (auth instanceof NextResponse) return auth
+ *   // ...use auth.user
+ *
+ * Honors AUTH_DISABLED for local dev ONLY when NEXTAUTH_URL points at localhost.
+ * AUTH_DISABLED is ignored in any non-localhost (i.e. deployed) environment so an
+ * accidental env flag can never expose production data.
+ */
+export async function requireSession(opts?: { admin?: boolean }):
+  Promise<{ user: SessionUser } | NextResponse> {
+  const isDeployed =
+    process.env.NODE_ENV === 'production' ||
+    process.env.VERCEL_ENV === 'production' ||
+    process.env.VERCEL_ENV === 'preview'
+  const isLocal = !!env.NEXTAUTH_URL && /^https?:\/\/(localhost|127\.0\.0\.1)/.test(env.NEXTAUTH_URL)
+  if (env.AUTH_DISABLED && isLocal && !isDeployed) {
+    return { user: { id: 'local-dev', email: 'local@dev', role: 'ADMIN' } }
+  }
+
+  const session = await getServerSession(authOptions)
+  const user = session?.user as Partial<SessionUser> | undefined
+  if (!user?.id) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  if (opts?.admin && !requireAdmin(user.role)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+  return { user: { id: user.id, email: user.email ?? '', role: user.role ?? 'USER' } }
 }

@@ -41,7 +41,7 @@ const OPULENTBOTS_KIT: BrandKit = {
   brand: 'OpulentBots',
   company: 'Opulent Bots LLC',
   logo: {
-    html: '<div class="ob-logo"><span class="ob-logo-icon">OB</span> OPULENT BOTS</div>',
+    html: '<img class="ob-logo-img" src="https://opulentbots.com/opulentbots-logo.png" alt="OpulentBots" style="height:32px;width:auto;display:block;border:0;">',
     text: 'OPULENT BOTS',
     icon: 'OB',
   },
@@ -368,7 +368,7 @@ ${getEmbeddedBrandCSS(c)}
     <div class="accent-circle accent-circle-1"></div>
     <div class="accent-circle accent-circle-2"></div>
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 1;">
-      <div class="ob-logo"><span class="ob-logo-icon">${kit.logo.icon}</span> ${kit.logo.text}</div>
+      <img class="ob-logo-img" src="https://opulentbots.com/opulentbots-logo.png" alt="OpulentBots" style="height:32px;width:auto;display:block;border:0;">
       <h1 class="cover-title" style="margin-top: 40px;">${title}</h1>
       <p class="cover-subtitle">${kit.signature.tagline}</p>
       <p class="cover-author">By ${kit.signature.name}</p>

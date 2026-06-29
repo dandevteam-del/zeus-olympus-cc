@@ -6,6 +6,7 @@ import { CRMOverview } from '@/components/dashboard/CRMOverview'
 import { Leads } from '@/components/dashboard/Leads'
 import { Pipeline } from '@/components/dashboard/Pipeline'
 import { Campaigns } from '@/components/dashboard/Campaigns'
+import { AccountabilityScoreboard } from '@/components/dashboard/AccountabilityScoreboard'
 
 interface OlympusStatus {
   zeus: { role: string; status: string; uptime: number; memoryUsage: number; memoryTotal: number; handlers: number; config: { provider: string; model: string } }
@@ -135,6 +136,8 @@ export default function DashboardPage() {
       {activeTab === 'command' && (
         <>
           {/* Olympus Hierarchy */}
+          <AccountabilityScoreboard />
+
           <section>
             <h2 className="text-sm font-semibold text-[#888] uppercase tracking-wider mb-3">Olympus Hierarchy</h2>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

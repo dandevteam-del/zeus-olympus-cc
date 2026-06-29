@@ -1,7 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { execSync } from 'child_process'
+import { requireSession } from '@/lib/auth'
+
+// Strict allowlist: RFC-1035 hostnames only. Blocks shell metacharacters that
+// would otherwise enable command injection via execSync string interpolation.
+const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i
+function validDomain(d: unknown): d is string {
+  return typeof d === 'string' && DOMAIN_RE.test(d)
+}
 
 export async function GET(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
     const { searchParams } = new URL(req.url)
     const projectName = searchParams.get('project') || undefined
@@ -39,11 +49,16 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
     const { domain, projectName } = await req.json()
 
-    if (!domain) {
-      return NextResponse.json({ error: 'domain required' }, { status: 400 })
+    if (!validDomain(domain)) {
+      return NextResponse.json({ error: 'valid domain required' }, { status: 400 })
+    }
+    if (projectName !== undefined && !/^[a-z0-9-]{1,100}$/i.test(projectName)) {
+      return NextResponse.json({ error: 'invalid projectName' }, { status: 400 })
     }
 
     // Add domain to project
@@ -71,11 +86,13 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
     const { domain } = await req.json()
 
-    if (!domain) {
-      return NextResponse.json({ error: 'domain required' }, { status: 400 })
+    if (!validDomain(domain)) {
+      return NextResponse.json({ error: 'valid domain required' }, { status: 400 })
     }
 
     const output = execSync(`vercel domains rm ${domain} --yes 2>&1`, {

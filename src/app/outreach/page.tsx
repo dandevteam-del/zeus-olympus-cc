@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Badge, Button } from '../../components/ui'
+import { AccountabilityScoreboard } from '@/components/dashboard/AccountabilityScoreboard'
 
 interface Campaign {
   id: string
@@ -70,8 +71,10 @@ export default function OutreachPage() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-semibold ob-gradient-text">Outreach &amp; Marketing</h1>
-        <p className="text-sm text-[#888]">Campaign management, outreach automation, and marketing analytics.</p>
+        <p className="text-sm text-[#888]">Campaign management, outreach paths, and close accountability.</p>
       </div>
+
+      <AccountabilityScoreboard compact />
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

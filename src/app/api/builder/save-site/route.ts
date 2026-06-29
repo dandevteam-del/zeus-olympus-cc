@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs'
 import path from 'path'
+import { requireSession } from '@/lib/auth'
 
 /** Root of the project workspace */
 const PROJECT_ROOT = path.join(process.cwd(), '..')
@@ -21,6 +22,8 @@ const SITES: Record<string, string> = {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
     const { siteId, files } = await req.json()
 
@@ -40,9 +43,11 @@ export async function POST(req: NextRequest) {
     const written: string[] = []
 
     for (const [filePath, content] of Object.entries(files as Record<string, string>)) {
-      // Security: prevent path traversal
+      // Security: prevent path traversal. Compare with a trailing separator so a
+      // sibling dir sharing the prefix (e.g. "<siteDir>-evil") cannot pass the check.
+      const base = path.resolve(siteDir)
       const resolved = path.resolve(siteDir, filePath)
-      if (!resolved.startsWith(path.resolve(siteDir))) {
+      if (resolved !== base && !resolved.startsWith(base + path.sep)) {
         continue // skip any path traversal attempts
       }
 

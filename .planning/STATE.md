@@ -66,7 +66,7 @@ Progress: [█████░░░░░] 50%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Architecture: CC is frontend + proxy only — no local DB, all persistent data via Zeus VPS at 178.156.254.59:3000
+- Architecture: CC is frontend + proxy only — no local DB, all persistent data via Zeus VPS at 5.78.121.13:3000
 - Builder: Uses Anthropic API directly for code generation (not Zeus proxy)
 - Workflows: Saved to local JSON, synced to Zeus on deploy
 - Auth: AUTH_DISABLED=true for now (Daniel is sole user)

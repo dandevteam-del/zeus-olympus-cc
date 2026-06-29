@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { Badge, Button, Input, Textarea } from '@/components/ui'
+import { AccountabilityScoreboard } from '@/components/dashboard/AccountabilityScoreboard'
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -382,6 +383,10 @@ function PlaybookGrid({ onSelect, onLaunch }: { onSelect: (id: string) => void; 
           <p className="text-sm text-[#888] mt-1">Revenue-generating outreach sequences with multi-channel touchpoints</p>
         </div>
         <Badge tone="blue">{PLAYBOOKS.length} Playbooks</Badge>
+      </div>
+
+      <div className="mb-6">
+        <AccountabilityScoreboard compact />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">

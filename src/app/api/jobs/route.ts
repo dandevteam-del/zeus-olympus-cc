@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
-const ZEUS = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
+const ZEUS = process.env.ZEUS_URL || 'http://5.78.121.13:3000'
 
 const EMPTY = { waiting: 0, active: 0, completed: 0, failed: 0, jobs: [] }
 

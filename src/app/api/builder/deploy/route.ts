@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { execSync } from 'child_process'
 import path from 'path'
 import fs from 'fs'
+import { requireSession } from '@/lib/auth'
 
 const PROJECT_ROOT = path.join(process.cwd(), '..')
 
@@ -21,6 +22,8 @@ const SITES: Record<string, string> = {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
     const { siteId, production } = await req.json()
 

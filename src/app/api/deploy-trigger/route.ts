@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { execSync } from 'node:child_process'
 import path from 'node:path'
+import { requireSession } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   try {
-    const { target, project_path, production } = await req.json()
+    const { target, production } = await req.json()
+    // SECURITY: project_path was attacker-controllable cwd for arbitrary command
+    // execution. Lock to the current working directory only.
+    const project_path = process.cwd()
 
     if (!target || !['vercel', 'cloudflare', 'docker'].includes(target)) {
       return NextResponse.json({ ok: false, error: 'Invalid target. Use: vercel, cloudflare, docker' }, { status: 400 })

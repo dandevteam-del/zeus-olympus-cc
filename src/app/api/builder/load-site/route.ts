@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs'
 import path from 'path'
+import { requireSession } from '@/lib/auth'
 
 /** Root of the project workspace */
 const PROJECT_ROOT = path.join(process.cwd(), '..')
@@ -61,7 +62,9 @@ const SITES: Record<string, { dir: string; name: string; vercelProject?: string 
 const ALLOWED_EXTENSIONS = ['.html', '.css', '.js', '.json', '.svg', '.txt', '.md', '.ts', '.tsx']
 const MAX_FILE_SIZE = 500_000 // 500KB per file
 
-export function GET(req: NextRequest) {
+export async function GET(req: NextRequest) {
+  const auth = await requireSession({ admin: true })
+  if (auth instanceof NextResponse) return auth
   const siteId = req.nextUrl.searchParams.get('site')
 
   // List available sites

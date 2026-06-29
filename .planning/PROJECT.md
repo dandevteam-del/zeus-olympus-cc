@@ -2,7 +2,7 @@
 
 ## What This Is
 
-31 full-stack web applications unified under one Next.js dashboard, all integrated with the Zeus AI engine on VPS (178.156.254.59:3000). Each page is a complete application with its own frontend UI, backend API routes, real data persistence, and bidirectional communication with Zeus. This is the command center for the entire Zeus AI OS platform.
+31 full-stack web applications unified under one Next.js dashboard, all integrated with the Zeus AI engine on VPS (5.78.121.13:3000). Each page is a complete application with its own frontend UI, backend API routes, real data persistence, and bidirectional communication with Zeus. This is the command center for the entire Zeus AI OS platform.
 
 ## Core Value
 
@@ -69,7 +69,7 @@ Every button performs a real action. Every page does what it says. No shells, no
 
 ## Context
 
-- Zeus VPS engine at 178.156.254.59:3000 has 55+ API surfaces
+- Zeus VPS engine at 5.78.121.13:3000 has 55+ API surfaces
 - Control Center is Next.js 16 on Vercel (zeus-olympus.vercel.app)
 - All data lives on VPS — CC is a frontend + API proxy layer
 - Zeus has 739 skills, 85 tools, 29 crons, 5 playbooks, 9 enterprise engines

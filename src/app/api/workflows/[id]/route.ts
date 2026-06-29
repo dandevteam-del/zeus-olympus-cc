@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 const WORKFLOWS_DIR = path.join(process.env.HOME || '/root', '.zeus', 'workflows')
-const ZEUS_URL = process.env.ZEUS_URL || 'http://178.156.254.59:3000'
+const ZEUS_URL = process.env.ZEUS_URL || 'http://5.78.121.13:3000'
 
 function ensureDir() {
   if (!fs.existsSync(WORKFLOWS_DIR)) {
